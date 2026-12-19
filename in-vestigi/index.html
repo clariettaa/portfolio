@@ -89,8 +89,8 @@
   .opera .tela { background:#000; }
   .opera .tela canvas, .opera .tela img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .6s ease-out; }
   .opera .tela img { opacity:0; }
-  .opera:hover .tela img { opacity:1; }
-  .opera:hover .tela canvas { opacity:0; }
+  .opera:hover .tela img, .opera.a-fuoco .tela img { opacity:1; }
+  .opera:hover .tela canvas, .opera.a-fuoco .tela canvas { opacity:0; }
   /* lente quadrata: ingrandisce 2x la zona sotto il cursore */
   .lente { position:absolute; left:0; top:0; width:220px; height:220px; margin:-110px 0 0 -110px; pointer-events:none;
            border:1px dashed rgba(255,255,255,.85); background:#000; overflow:hidden; will-change:transform;
@@ -120,7 +120,7 @@
                    border:1px dashed rgba(255,255,255,.85); opacity:0; transform:translateY(8px);
                    transition:opacity .35s ease, transform .35s ease; pointer-events:none; font-size:11px; text-transform:uppercase; }
   .opera .scheda .dentro { display:block; background:rgba(0,0,0,.85); padding:8px 10px; }
-  .opera:hover .scheda { opacity:1; transform:none; }
+  .opera:hover .scheda, .opera.a-fuoco .scheda { opacity:1; transform:none; }
   .opera .scheda .dentro div { display:flex; justify-content:space-between; gap:16px; line-height:1.8; }
   .opera .scheda span:first-child { color:#757575; } .opera .scheda span:last-child { color:#fff; text-align:right; }
 
@@ -376,6 +376,12 @@ Promise.all(OPERE.map(function (o) { return caricaImmagine(o.src); })).then(func
     gsap.from("#home h1", { yPercent: 40, opacity: 0, duration: 1.4, ease: "power4.out", delay: 2.4 });
     gsap.to("#home .titolo", { yPercent: -40, opacity: 0, ease: "none", scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: true } });
     gsap.utils.toArray(".numeri b").forEach(function (el) { gsap.from(el, { y: 40, opacity: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 45%", scrub: 0.6 } }); });
+    // telefono: niente cursore, l'immagine va a fuoco quando arriva a metà schermo e torna ASCII quando esce
+    if (matchMedia("(hover:none)").matches || innerWidth <= 800) {
+      gsap.utils.toArray(".opera").forEach(function (el) {
+        ScrollTrigger.create({ trigger: el.querySelector(".tela"), start: "top 55%", end: "bottom 45%", toggleClass: { targets: el, className: "a-fuoco" } });
+      });
+    }
     gsap.utils.toArray(".opera").forEach(function (el) {
       gsap.from(el.querySelector(".tela"), { clipPath: "inset(100% 0 0 0)", duration: 1.4, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } });
       
