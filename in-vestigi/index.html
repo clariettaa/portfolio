@@ -336,7 +336,7 @@ Promise.all(OPERE.map(function (o) { return caricaImmagine(o.src); })).then(func
   if (!fermo) {
     gsap.from("#home h1", { yPercent: 40, opacity: 0, duration: 1.4, ease: "power4.out", delay: 2.4 });
     gsap.to("#home .titolo", { yPercent: -40, opacity: 0, ease: "none", scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: true } });
-    gsap.utils.toArray(".numeri b").forEach(function (el) { gsap.from(el, { y: 40, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } }); });
+    gsap.utils.toArray(".numeri b").forEach(function (el) { gsap.from(el, { y: 40, opacity: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 45%", scrub: 0.6 } }); });
     gsap.utils.toArray(".opera").forEach(function (el) {
       gsap.from(el.querySelector(".tela"), { clipPath: "inset(100% 0 0 0)", duration: 1.4, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } });
       
@@ -353,8 +353,9 @@ Promise.all(OPERE.map(function (o) { return caricaImmagine(o.src); })).then(func
           return '<span class="parola">' + w.split("").map(function (l) { return '<span class="lettera">' + l + '</span>'; }).join("") + '</span> ';
         }).join("");
       }).join("") + '</span>';
-      gsap.fromTo(t.querySelectorAll(".lettera"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 1, stagger: .02, ease: "power2.out",
-        scrollTrigger: { trigger: t, start: "top 85%", once: true } });
+      gsap.fromTo(t.querySelectorAll(".lettera"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, stagger: .02, ease: "none",
+        // legato allo scroll: si compone scendendo, a metà schermo è tutto leggibile; risalendo si scompone
+        scrollTrigger: { trigger: t, start: "top 95%", end: "top 45%", scrub: 0.6 } });
     });
   }
 });
