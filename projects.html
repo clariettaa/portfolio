@@ -4,65 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clarietta — Projects</title>
-    <style>@import url("https://use.typekit.net/bkd5uaz.css");</style>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollSmoother.min.js"></script>
+    <meta name="description" content="Photography projects by Clarietta: landscape, street, portraits, backstage, fashion, commercial and fine art.">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://clariettaa.github.io/portfolio/projects.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Clarietta">
+    <meta property="og:title" content="Clarietta — Projects">
+    <meta property="og:description" content="Photography projects by Clarietta: landscape, street, portraits, backstage, fashion, commercial and fine art.">
+    <meta property="og:url" content="https://clariettaa.github.io/portfolio/projects.html">
+    <meta property="og:image" content="https://clariettaa.github.io/portfolio/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="This is Clarietta — photographer and graphic designer">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/bkd5uaz.css">
+    <link rel="stylesheet" href="css/site.css">
     <style>
         html, body { margin: 0px; background: black; color: white; overscroll-behavior: none; }
 
-        .font-title    { font-family: "aktiv-grotesk", sans-serif; font-weight: 400; font-size: 5vw; line-height: 1; letter-spacing: -0.02em; }
-        .font-subtitle { font-family: "aktiv-grotesk", sans-serif; font-weight: 400; font-size: 1vw;   line-height: 1; letter-spacing: -0.01em; }
-        @media (max-width: 1024px) {
-            .font-subtitle { font-size: 2vmin !important; }
-            .font-title   { font-size: 10vmin !important;  }
-        }
-
-        /* ── Voci del menu mobile: font dedicato, niente conflitti con
-           utility Tailwind !important che altrimenti vincerebbero sempre.
-           vmin si adatta correttamente sia in verticale che in orizzontale. ── */
-        .menu-item-title {
-            font-family: "aktiv-grotesk", sans-serif;
-            font-weight: 400;
-            letter-spacing: -0.02em;
-            line-height: 1;
-            font-size: 9vmin;
-        }
-        @media (max-height: 420px) {
-            .menu-item-title { font-size: 6vmin; }
-        }
-        #mobile-menu { overflow-y: auto; }
-
-        /* ── Su dispositivi touch (telefoni/tablet), la navbar resta sempre
-           quella mobile con hamburger, indipendentemente dall'orientamento ── */
-        @media (hover: none) and (pointer: coarse) {
-            header.md\:grid { display: none !important; }
-            header.md\:hidden { display: flex !important; }
-        }
-
-        .scramble-char { display: inline-block; }
-        .nav-active    { color: #fff !important; }
-
-        /* ── Hamburger ── */
-        #hamburger span { transition: transform 0.3s ease, opacity 0.3s ease; }
-        #hamburger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg);  }
-        #hamburger.is-open span:nth-child(2) { opacity: 0; }
-        #hamburger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-        #mobile-menu { transition: opacity 0.3s ease; }
-        #mobile-menu.is-open { opacity: 1; pointer-events: auto; }
-
-        /* ── ScrollSmoother wrapper: gli header restano fuori, quindi restano
-           davvero fixed sullo schermo; solo il contenuto viene smussato ── */
-        #smooth-wrapper { position: fixed; inset: 0; overflow: hidden; }
-        #smooth-content { width: 100%; }
-
         /* ── Vista 1: scroll infinito ── */
-        /* z-index: 5 crea qui uno stacking context "atomico" — garantisce che
-           TUTTO il contenuto di #loop-wrap (la lista testi) resti sempre sopra
-           a #hover-preview (z-index:1), sia su desktop che su mobile, invece
-           di affidarsi ai soli z-index individuali dei singoli elementi
-           (stesso identico fix già usato per #hero nella home page). */
+        /* z-index: 5 crea uno stacking context "atomico": la lista testi resta
+           sempre sopra a #hover-preview (z-index:1), sia su desktop che su mobile. */
         #loop-wrap  { position: relative; z-index: 5; width: 100%; height: 100vh; overflow: hidden; }
         #loop-track { position: absolute; top: 0; left: 0; width: 100%; will-change: transform; }
 
@@ -80,9 +47,11 @@
             position: relative;
             z-index: 2;
         }
-        .portfolio-item:hover { opacity: 1; }
+        .portfolio-item:hover,
+        .portfolio-item:focus-visible { opacity: 1; outline: none; }
         .portfolio-item .item-num { opacity: 0.4; transition: none; }
-        .portfolio-item:hover .item-num { opacity: 1; }
+        .portfolio-item:hover .item-num,
+        .portfolio-item:focus-visible .item-num { opacity: 1; }
 
         /* ── Voce centrata sullo schermo su mobile (equivalente dell'hover) ── */
         .portfolio-item.is-center { opacity: 1; }
@@ -93,7 +62,7 @@
             position: fixed;
             top: 50%; right: 5%;
             transform: translateY(-50%);
-            width: clamp(50vw, 400px, 400px);
+            width: 50vw;
             pointer-events: none;
             opacity: 0;
             transition: none; /* appare/sparisce ISTANTANEA */
@@ -104,7 +73,7 @@
         #hover-preview.visible { opacity: 1; }
         #hover-preview img { width: 100%; height: auto; display: block; }
 
-        /* Su mobile/tablet: preview centrata dietro al testo attivo, non spinta a destra */
+        /* Su mobile/tablet: preview centrata dietro al testo attivo */
         @media (max-width: 1024px) {
             #hover-preview {
                 right: auto;
@@ -133,43 +102,18 @@
             width: 100%; height: auto; display: block;
             margin: 0 0 1.2vw;
             break-inside: avoid; cursor: pointer;
+            background: #111; /* placeholder mentre l'immagine carica */
             transition: opacity 0.25s ease;
         }
         #detail-grid img:hover { transform: scale(0.98); }
-
-        /* ── Lightbox fullscreen ── */
-        #lightbox {
-            position: fixed; inset: 0; z-index: 8000;
-            display: flex; align-items: center; justify-content: center;
-            background: rgba(0,0,0,0); opacity: 0; pointer-events: none;
-            transition: background .4s, opacity .4s;
-        }
-        #lightbox.is-open { background: rgba(0,0,0,.95); opacity: 1; pointer-events: auto; }
-        #lightbox img {
-            max-width: 90vw; max-height: 90vh; object-fit: contain;
-            transform: scale(.92); transition: transform .4s cubic-bezier(.22,1,.36,1);
-        }
-        #lightbox.is-open img { transform: scale(1); }
-
-        /* evidenzia testo con mouse :) */
-		::selection {
-			background: #CCFF00;
-			color: #000;
-		}
-		::-moz-selection {
-			background: #CCFF00;
-			color: #000;
-		}
     </style>
-
+    <link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="antialiased">
 
 <div id="lightbox"><img id="lightbox-img" src="" alt=""></div>
 
-
-
-	<!-- ── Header desktop ── -->
+    <!-- ── Header desktop ── -->
     <header class="font-subtitle hidden md:grid grid-cols-3 fixed top-0 left-0 w-full h-[60px] items-center z-[9999]">
         <nav class="pl-8">
             <div class="flex items-center gap-10 text-white/50">
@@ -177,9 +121,9 @@
                 <a href="gallery.html" data-nav="gallery"  class="font-subtitle hover:text-white transition-colors duration-200">GALLERY</a>
             </div>
         </nav>
-        <h1 class="text-center">
+        <div class="text-center">
             <a href="index.html" data-nav="home" class="font-subtitle inline-block">CLARIETTA</a>
-        </h1>
+        </div>
         <nav class="pr-8 flex justify-end">
             <div class="flex items-center gap-10 text-white/50">
                 <a href="about.html" data-nav="about" class="font-subtitle hover:text-white transition-colors duration-200">ABOUT</a>
@@ -188,44 +132,37 @@
         </nav>
     </header>
 
-
- <!-- ── Header mobile ── -->
-<header class="md:hidden fixed top-0 left-0 w-full h-[52px] flex items-center px-5 z-[10002]">
+    <!-- ── Header mobile ── -->
+    <header class="md:hidden fixed top-0 left-0 w-full h-[52px] flex items-center px-5 z-[10002]">
         <a href="index.html" data-nav="home" class="!font-subtitle absolute left-1/2 -translate-x-1/2">CLARIETTA</a>
-    <button id="hamburger" aria-label="Menu"
-            class="ml-auto flex flex-col gap-[5px] cursor-pointer p-2 z-[10001] bg-transparent border-0">
-        <span class="block w-[22px] h-px bg-white/60"></span>
-        <span class="block w-[22px] h-px bg-white/60"></span>
-        <span class="block w-[22px] h-px bg-white/60"></span>
-    </button>
-</header>
+        <button id="hamburger" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"
+                class="ml-auto flex flex-col gap-[5px] cursor-pointer p-2 z-[10001] bg-transparent border-0">
+            <span class="block w-[22px] h-px bg-white/60"></span>
+            <span class="block w-[22px] h-px bg-white/60"></span>
+            <span class="block w-[22px] h-px bg-white/60"></span>
+        </button>
+    </header>
 
-<div id="mobile-menu" role="dialog" aria-modal="true"
-    class="hidden fixed inset-0 bg-black z-[10000] flex-col p-5 justify-end items-start gap-3 opacity-0 pointer-events-none">
-    <a href="index.html"    data-nav="home"     class="menu-item-title text-white/30 hover:text-white transition-none">HOME</a>
-    <a href="projects.html" data-nav="projects" class="menu-item-title text-white/30 hover:text-white transition-none">PROJECTS</a>
-    <a href="gallery.html"  data-nav="gallery"  class="menu-item-title text-white/30 hover:text-white transition-none">GALLERY</a>
-    <a href="about.html"    data-nav="about"    class="menu-item-title text-white/30 hover:text-white transition-none">ABOUT</a>
-    <a href="contact.html"  data-nav="contact"  class="menu-item-title text-white/30 hover:text-white transition-none">CONTACT</a>
-</div>
+    <div id="mobile-menu" role="dialog" aria-modal="true"
+         class="hidden fixed inset-0 bg-black z-[10000] flex-col p-5 justify-end items-start gap-3 opacity-0 pointer-events-none">
+        <a href="index.html"    data-nav="home"     class="menu-item-title text-white/30 hover:text-white transition-none">HOME</a>
+        <a href="projects.html" data-nav="projects" class="menu-item-title text-white/30 hover:text-white transition-none">PROJECTS</a>
+        <a href="gallery.html"  data-nav="gallery"  class="menu-item-title text-white/30 hover:text-white transition-none">GALLERY</a>
+        <a href="about.html"    data-nav="about"    class="menu-item-title text-white/30 hover:text-white transition-none">ABOUT</a>
+        <a href="contact.html"  data-nav="contact"  class="menu-item-title text-white/30 hover:text-white transition-none">CONTACT</a>
+    </div>
 
 <!-- ══════════════════════════════════════
      VISTA 1 — Lista scroll infinito
+     (voci generate da js/data.js)
      ══════════════════════════════════════ -->
+<h1 class="sr-only">Projects</h1>
 <div id="loop-wrap" class="pt-[52px] md:pt-[50px]">
-    <div id="loop-track" class="w-[88%] md:w-[80%] mx-auto p-1">
-        <a class="portfolio-item font-title" data-cat="landscape">LANDSCAPE</a>
-        <a class="portfolio-item font-title" data-cat="street">STREET</a>
-        <a class="portfolio-item font-title" data-cat="portraits">PORTRAITS</a>
-        <a class="portfolio-item font-title" data-cat="backstage">BACKSTAGE</a>
-        <a class="portfolio-item font-title" data-cat="fashion">FASHION</a>
-        <a class="portfolio-item font-title" data-cat="commercial">COMMERCIAL</a>
-        <a class="portfolio-item font-title" data-cat="fine-art">FINE ART</a>
-    </div>
+    <div id="loop-track" class="w-[88%] md:w-[80%] mx-auto p-1"></div>
 </div>
 
 <div id="hover-preview">
-    <img id="hover-preview-img" src="" alt="">
+    <img id="hover-preview-img" src="" alt="" sizes="(max-width: 1024px) 70vw, 50vw">
 </div>
 
 <!-- ══════════════════════════════════════
@@ -233,12 +170,12 @@
      ══════════════════════════════════════ -->
 <div id="detail-view">
     <section class="pt-24 pb-16 px-5 md:px-16">
-        <a id="detail-back" href="#"
+        <a id="detail-back" href="projects.html"
            class="font-subtitle text-white/50 hover:text-white transition-colors duration-200 inline-block mb-10">← BACK TO PROJECTS</a>
 
         <div class="flex flex-col gap-2 mb-10">
             <span id="detail-index" class="font-subtitle text-white/50"></span>
-            <h1 id="detail-title" class="font-title"></h1>
+            <h2 id="detail-title" class="font-title"></h2>
         </div>
 
         <div id="detail-grid"></div>
@@ -250,180 +187,64 @@
     </section>
 </div>
 
-</div>
-</div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════════
-   DATI — generati da generate-projects.js
-   Rinomina i file con trattino: landscape-01.webp, landscape-02.webp …
-   poi esegui: node generate-projects.js
-   e incolla qui il risultato.
+   DATI — da js/data.js (generato da tools/build-images.py).
+   Per aggiungere foto: mettile in images/<categoria>/ e rilancia
+   python tools/build-images.py
    ══════════════════════════════════════════════════════════════════ */
-const PROJECTS = {
-    landscape: {
-        title: 'LANDSCAPE',
-        images: [
-            'images/landscape/landscape-01.webp','images/landscape/landscape-02.webp',
-            'images/landscape/landscape-03.webp','images/landscape/landscape-04.webp',
-            'images/landscape/landscape-05.webp','images/landscape/landscape-06.webp',
-            'images/landscape/landscape-07.webp','images/landscape/landscape-08.webp',
-            'images/landscape/landscape-09.webp','images/landscape/landscape-10.webp',
-            'images/landscape/landscape-11.webp','images/landscape/landscape-12.webp',
-            'images/landscape/landscape-13.webp','images/landscape/landscape-14.webp',
-            'images/landscape/landscape-15.webp','images/landscape/landscape-16.webp',
-            'images/landscape/landscape-17.webp','images/landscape/landscape-18.webp',
-            'images/landscape/landscape-19.webp','images/landscape/landscape-20.webp',
-            'images/landscape/landscape-21.webp','images/landscape/landscape-22.webp',
-            'images/landscape/landscape-23.webp','images/landscape/landscape-24.webp',
-            'images/landscape/landscape-25.webp','images/landscape/landscape-26.webp',
-            'images/landscape/landscape-27.webp','images/landscape/landscape-28.webp',
-            'images/landscape/landscape-29.webp',
-            'images/landscape/moon-1.webp','images/landscape/moon-2.webp',
-            'images/landscape/moon-3.webp','images/landscape/moon-4.webp',
-            'images/landscape/moon-5.webp','images/landscape/moon-6.webp',
-        ]
-    },
-    street: {
-        title: 'STREET',
-        images: [
-            'images/street/street-03.webp','images/street/street-02.webp',
-            'images/street/street-01.webp','images/street/street-04.webp',
-            'images/street/street-05.webp','images/street/street-06.webp',
-            'images/street/street-07.webp','images/street/street-08.webp',
-            'images/street/street-09.webp','images/street/street-10.webp',
-            'images/street/street-11.webp','images/street/street-12.webp',
-            'images/street/street-13.webp','images/street/street-14.webp',
-            'images/street/street-15.webp','images/street/street-16.webp',
-            'images/street/street-17.webp','images/street/street-18.webp',
-            'images/street/street-19.webp','images/street/street-20.webp',
-            'images/street/street-21.webp','images/street/street-22.webp',
-            'images/street/street-23.webp',
-        ]
-    },
-    portraits: {
-        title: 'PORTRAITS',
-        images: [
-            'images/portraits/portraits-01.webp','images/portraits/portraits-02.webp',
-            'images/portraits/portraits-03.webp','images/portraits/portraits-04.webp',
-            'images/portraits/portraits-05.webp','images/portraits/portraits-06.webp',
-            'images/portraits/portraits-07.webp','images/portraits/portraits-08.webp',
-            'images/portraits/portraits-09.webp','images/portraits/portraits-10.webp',
-            'images/portraits/portraits-11.webp','images/portraits/portraits-12.webp',
-            'images/portraits/portraits-13.webp','images/portraits/portraits-14.webp',
-            'images/portraits/portraits-15.webp','images/portraits/portraits-16.webp',
-            'images/portraits/portraits-17.webp','images/portraits/portraits-18.webp',
-            'images/portraits/portraits-19.webp','images/portraits/portraits-20.webp',
-            'images/portraits/portraits-21.webp','images/portraits/portraits-22.webp',
-            'images/portraits/portraits-23.webp','images/portraits/portraits-24.webp',
-            'images/portraits/portraits-25.webp',
-        ]
-    },
-    backstage: {
-        title: 'BACKSTAGE',
-        images: [
-            'images/backstage/backstage-01.webp','images/backstage/backstage-02.webp',
-            'images/backstage/backstage-03.webp','images/backstage/backstage-04.webp',
-            'images/backstage/backstage-05.webp','images/backstage/backstage-06.webp',
-            'images/backstage/backstage-07.webp','images/backstage/backstage-08.webp',
-            'images/backstage/backstage-09.webp','images/backstage/backstage-10.webp',
-            'images/backstage/backstage-11.webp','images/backstage/backstage-12.webp',
-            'images/backstage/backstage-13.webp','images/backstage/backstage-14.webp',
-            'images/backstage/backstage-15.webp','images/backstage/backstage-16.webp',
-            'images/backstage/backstage-17.webp','images/backstage/backstage-18.webp',
-            'images/backstage/backstage-19.webp',
-        ]
-    },
-    fashion: {
-        title: 'FASHION',
-        images: [
-            'images/fashion/fashion-01.webp','images/fashion/fashion-02.webp',
-            'images/fashion/fashion-03.webp','images/fashion/fashion-04.webp',
-            'images/fashion/fashion-05.webp','images/fashion/fashion-06.webp',
-            'images/fashion/fashion-07.webp','images/fashion/fashion-08.webp',
-            'images/fashion/fashion-09.webp','images/fashion/fashion-10.webp',
-            'images/fashion/fashion-11.webp','images/fashion/fashion-12.webp',
-            'images/fashion/fashion-13.webp','images/fashion/fashion-14.webp',
-            'images/fashion/fashion-15.webp','images/fashion/fashion-16.webp',
-            'images/fashion/fashion-17.webp','images/fashion/fashion-18.webp',
-            'images/fashion/fashion-19.webp','images/fashion/fashion-20.webp',
-            'images/fashion/fashion-21.webp',
-        ]
-    },
-    commercial: {
-        title: 'COMMERCIAL',
-        images: [
-            'images/commercial/commercial-01.webp','images/commercial/commercial-02.webp',
-            'images/commercial/commercial-03.webp','images/commercial/commercial-04.webp',
-            'images/commercial/commercial-05.webp','images/commercial/commercial-06.webp',
-            'images/commercial/commercial-07.webp','images/commercial/commercial-08.webp',
-            'images/commercial/commercial-09.webp','images/commercial/commercial-10.webp',
-            'images/commercial/commercial-11.webp','images/commercial/commercial-12.webp',
-            'images/commercial/commercial-13.webp','images/commercial/commercial-14.webp',
-            'images/commercial/commercial-15.webp','images/commercial/commercial-16.webp',
-            'images/commercial/commercial-17.webp','images/commercial/commercial-18.webp',
-            'images/commercial/commercial-19.webp','images/commercial/commercial-20.webp',
-            'images/commercial/commercial-21.webp','images/commercial/commercial-22.webp',
-            'images/commercial/commercial-23.webp','images/commercial/commercial-24.webp',
-            'images/commercial/commercial-25.webp','images/commercial/commercial-26.webp',
-            'images/commercial/commercial-27.webp','images/commercial/commercial-28.webp',
-            'images/commercial/commercial-29.webp','images/commercial/commercial-30.webp',
-            'images/commercial/commercial-31.webp','images/commercial/commercial-32.webp',
-            'images/commercial/commercial-33.webp','images/commercial/commercial-34.webp',
-            'images/commercial/commercial-35.webp','images/commercial/commercial-36.webp',
-            'images/commercial/commercial-37.webp','images/commercial/commercial-38.webp',
-            'images/commercial/commercial-39.webp','images/commercial/commercial-40.webp',
-            'images/commercial/commercial-41.webp','images/commercial/commercial-42.webp',
-            'images/commercial/commercial-43.webp',
-        ]
-    },
-    'fine-art': {
-        title: 'FINE ART',
-        images: [
-            'images/fine-art/fine-art-01.webp','images/fine-art/fine-art-02.webp',
-            'images/fine-art/fine-art-03.webp','images/fine-art/fine-art-04.webp',
-            'images/fine-art/fine-art-05.webp','images/fine-art/fine-art-06.webp',
-            'images/fine-art/fine-art-07.webp','images/fine-art/fine-art-08.webp',
-            'images/fine-art/fine-art-09.webp','images/fine-art/fine-art-10.webp',
-            'images/fine-art/fine-art-11.webp','images/fine-art/fine-art-12.webp',
-            'images/fine-art/fine-art-13.webp',
-        ]
-    }
-};
-
-const ORDER = Object.keys(PROJECTS);
+const PROJECTS = {};
+SITE.categories.forEach(c => { PROJECTS[c.id] = c; });
+const ORDER = SITE.categories.map(c => c.id);
 
 /* Solo touch (mobile/tablet): niente hover disponibile, quindi l'evidenziazione
-   e la preview vanno agganciate alla voce più vicina al centro dello schermo
-   durante lo scroll, non al passaggio del mouse. */
+   e la preview vanno agganciate alla voce più vicina al centro dello schermo. */
 const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-/* Prima immagine di ogni categoria come anteprima hover.
-   Viene letta in automatico da PROJECTS — non serve aggiornarla. */
+/* Prima immagine di ogni categoria come anteprima hover */
 const PREVIEW = {};
-ORDER.forEach(cat => { PREVIEW[cat] = PROJECTS[cat].images[0] || ''; });
+ORDER.forEach(cat => { PREVIEW[cat] = PROJECTS[cat].images[0]?.id || ''; });
+
+/* Precarica le anteprime (versione ridimensionata) dopo il caricamento
+   della pagina, così il primo hover è istantaneo. */
+window.addEventListener('load', () => {
+    const size = window.innerWidth * 0.5 * (window.devicePixelRatio || 1) > 640 ? 'md' : 'sm';
+    Object.values(PREVIEW).forEach(id => { if (id) (new Image()).src = SITE.img(id, size); });
+}, { once: true });
 
 /* ══════════════════════════════════════════════════════════════════
    SCROLL INFINITO
    ══════════════════════════════════════════════════════════════════ */
 const track = document.getElementById('loop-track');
+
+/* Crea e numera le voci */
+ORDER.forEach((cat, i) => {
+    const a = document.createElement('a');
+    a.className = 'portfolio-item font-title';
+    a.dataset.cat = cat;
+    a.href = `projects.html?cat=${cat}`;
+    a.innerHTML =
+        `<span class="item-num font-subtitle">${String(i + 1).padStart(2, '0')}</span>` +
+        `<span>${PROJECTS[cat].title}</span>`;
+    track.appendChild(a);
+});
 const items = Array.from(track.children);
 const N     = items.length;
 
-/* Numera le voci */
-items.forEach((item, i) => {
-    const label = item.textContent.trim();
-    const num   = String(i + 1).padStart(2, '0');
-    item.innerHTML =
-        `<span class="item-num font-subtitle">${num}</span>` +
-        `<span>${label}</span>`;
-});
-
-/* Duplica finché il track è almeno 3× l'altezza della viewport */
+/* Duplica finché il track è almeno 3× l'altezza della viewport.
+   Le copie non sono raggiungibili con Tab né lette dagli screen reader. */
 function fill() {
     let h = track.getBoundingClientRect().height;
     while (h < window.innerHeight * 3) {
-        items.forEach(it => track.appendChild(it.cloneNode(true)));
+        items.forEach(it => {
+            const c = it.cloneNode(true);
+            c.tabIndex = -1;
+            c.setAttribute('aria-hidden', 'true');
+            track.appendChild(c);
+        });
         h = track.getBoundingClientRect().height;
     }
 }
@@ -453,23 +274,23 @@ window.addEventListener('touchmove',  e => {
 
 /* ══════════════════════════════════════════════════════════════════
    HOVER PREVIEW — istantanea, nessuna transition
-   IMPORTANTE: queste due const DEVONO essere dichiarate PRIMA del loop()
-   qui sotto. Il loop() si autoinvoca in modo SINCRONO alla sua stessa
-   definizione, e su touch chiama subito updateCenterItem(), che le usa.
-   Se preview/previewImg fossero dichiarate più sotto nel file, si otterrebbe
-   un ReferenceError ("Cannot access before initialization") che blocca
-   l'esecuzione di TUTTO il codice successivo dello script — inclusi hamburger,
-   lightbox e la registrazione stessa del loop ad ogni frame: è esattamente
-   il motivo per cui su mobile lo scroll infinito e il menu risultavano rotti.
+   (queste const devono stare PRIMA di loop(), che si autoinvoca subito
+   e su touch chiama updateCenterItem(), che le usa)
    ══════════════════════════════════════════════════════════════════ */
 const preview    = document.getElementById('hover-preview');
 const previewImg = document.getElementById('hover-preview-img');
 
+function showPreview(cat) {
+    const id = PREVIEW[cat];
+    if (!id) return;
+    previewImg.srcset = SITE.srcset(id);
+    previewImg.src = SITE.img(id, 'sm');
+    preview.classList.add('visible');
+}
+
 track.addEventListener('mouseover', e => {
     const item = e.target.closest('.portfolio-item');
-    if (!item) return;
-    const src = PREVIEW[item.dataset.cat];
-    if (src) { previewImg.src = src; preview.classList.add('visible'); }
+    if (item) showPreview(item.dataset.cat);
 });
 
 track.addEventListener('mouseout', e => {
@@ -479,9 +300,15 @@ track.addEventListener('mouseout', e => {
     preview.classList.remove('visible');
 });
 
+/* Navigazione da tastiera: la voce con il focus mostra la sua anteprima */
+track.addEventListener('focusin', e => {
+    const item = e.target.closest('.portfolio-item');
+    if (item) showPreview(item.dataset.cat);
+});
+track.addEventListener('focusout', () => preview.classList.remove('visible'));
+
 /* ══════════════════════════════════════════════════════════════════
    EVIDENZIAZIONE + PREVIEW SU MOBILE — voce più vicina al centro schermo
-   (equivalente dell'hover del mouse, ma pilotato dallo scroll)
    ══════════════════════════════════════════════════════════════════ */
 let centerItemEl  = null;
 let centerCatSeen = null;
@@ -493,14 +320,12 @@ function updateCenterItem() {
 
     const children = track.children;
     for (let i = 0; i < children.length; i++) {
-        const el = children[i];
-        const rect = el.getBoundingClientRect();
-        const mid = rect.top + rect.height / 2;
-        const dist = Math.abs(mid - viewportCenter);
-        if (dist < closestDist) { closestDist = dist; closest = el; }
+        const rect = children[i].getBoundingClientRect();
+        const dist = Math.abs(rect.top + rect.height / 2 - viewportCenter);
+        if (dist < closestDist) { closestDist = dist; closest = children[i]; }
     }
 
-    if (closest === centerItemEl) return; // nessun cambiamento rispetto al frame precedente
+    if (closest === centerItemEl) return;
 
     if (centerItemEl) centerItemEl.classList.remove('is-center');
     centerItemEl = closest;
@@ -510,21 +335,14 @@ function updateCenterItem() {
         const cat = centerItemEl.dataset.cat;
         if (cat && cat !== centerCatSeen) {
             centerCatSeen = cat;
-            const src = PREVIEW[cat];
-            if (src) {
-                previewImg.src = src;
-                preview.classList.add('visible');
-            }
+            showPreview(cat);
         }
     }
 }
 
-/* Throttle: senza questo, updateCenterItem() farebbe una lettura di layout
-   (getBoundingClientRect su ogni voce) subito dopo una scrittura di layout
-   (gsap.set sul transform) ad OGNI singolo frame — un classico "layout
-   thrashing" che forza un reflow sincrono continuo e rende lo scroll a
-   scatti/quasi bloccato su mobile. Aggiornare la voce centrata ~8 volte al
-   secondo è più che sufficiente ed elimina il problema. */
+/* Throttle: leggere il layout di ogni voce a ogni frame subito dopo aver
+   scritto il transform causerebbe layout thrashing (scroll a scatti su
+   mobile). ~8 aggiornamenti al secondo bastano. */
 let lastCenterCheck = 0;
 
 (function loop() {
@@ -543,13 +361,13 @@ let lastCenterCheck = 0;
 window.addEventListener('resize', () => { LOOP_H = loopH(); });
 
 /* ══════════════════════════════════════════════════════════════════
-   LIGHTBOX — apertura a schermo intero al click su un'immagine
+   LIGHTBOX — apertura a schermo intero (foto originale)
    ══════════════════════════════════════════════════════════════════ */
 const lb  = document.getElementById('lightbox');
 const lbi = document.getElementById('lightbox-img');
 
-function openLightbox(src) {
-    lbi.src = src;
+function openLightbox(id) {
+    lbi.src = SITE.img(id);
     lb.classList.add('is-open');
 }
 function closeLightbox() {
@@ -558,7 +376,7 @@ function closeLightbox() {
 
 document.getElementById('detail-grid').addEventListener('click', e => {
     const img = e.target.closest('img');
-    if (img) openLightbox(img.src);
+    if (img) openLightbox(img.dataset.id);
 });
 
 lb.addEventListener('click', closeLightbox);
@@ -569,7 +387,9 @@ lb.addEventListener('touchend', e => { e.preventDefault(); closeLightbox(); });
    ══════════════════════════════════════════════════════════════════ */
 const detailView = document.getElementById('detail-view');
 
-function openDetail(cat) {
+/* history: 'push' (click normale), 'replace' (apertura diretta da URL)
+   oppure 'none' (tasto indietro/avanti: la cronologia è già giusta) */
+function openDetail(cat, history_ = 'push') {
     const data = PROJECTS[cat];
     if (!data) return;
 
@@ -581,12 +401,20 @@ function openDetail(cat) {
     document.getElementById('detail-index').textContent =
         `${String(idx + 1).padStart(2,'0')} / ${String(ORDER.length).padStart(2,'0')}`;
 
-    /* Griglia foto */
+    /* Griglia foto: versioni ridimensionate, caricate solo quando servono.
+       width/height evitano salti di layout mentre le foto arrivano. */
     const grid = document.getElementById('detail-grid');
     grid.innerHTML = '';
-    data.images.forEach(src => {
+    data.images.forEach(({ id, w, h }, i) => {
         const img = document.createElement('img');
-        img.src = src; img.alt = data.title;
+        img.width = w; img.height = h;
+        img.sizes = '(min-width: 800px) 31vw, 48vw';
+        img.srcset = SITE.srcset(id);
+        img.src = SITE.img(id, 'sm');
+        img.alt = `${data.title.charAt(0)}${data.title.slice(1).toLowerCase()} photograph ${i + 1} by Clarietta`;
+        img.loading = i < 6 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        img.dataset.id = id;
         grid.appendChild(img);
     });
 
@@ -595,6 +423,8 @@ function openDetail(cat) {
     const bn = document.getElementById('detail-next');
     bp.textContent = `← ${PROJECTS[prev].title}`;
     bn.textContent = `${PROJECTS[next].title} →`;
+    bp.href = `projects.html?cat=${prev}`;
+    bn.href = `projects.html?cat=${next}`;
     bp.onclick = e => { e.preventDefault(); openDetail(prev); };
     bn.onclick = e => { e.preventDefault(); openDetail(next); };
 
@@ -603,14 +433,16 @@ function openDetail(cat) {
     scrollLock = true;
     preview.classList.remove('visible');
 
-    history.pushState({ cat }, '', `projects.html?cat=${cat}`);
+    if (history_ === 'push')    history.pushState({ cat }, '', `projects.html?cat=${cat}`);
+    if (history_ === 'replace') history.replaceState({ cat }, '', `projects.html?cat=${cat}`);
     document.title = `Clarietta — ${data.title}`;
 }
 
-function closeDetail() {
+function closeDetail(push = true) {
     detailView.classList.remove('open');
+    closeLightbox();
     scrollLock = false;
-    history.pushState({}, '', 'projects.html');
+    if (push) history.pushState({}, '', 'projects.html');
     document.title = 'Clarietta — Projects';
 }
 
@@ -624,90 +456,23 @@ document.getElementById('detail-back').addEventListener('click', e => {
     e.preventDefault(); closeDetail();
 });
 
-/* Tasto indietro del browser */
+/* Esc: chiude prima il lightbox, poi il dettaglio */
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (lb.classList.contains('is-open')) closeLightbox();
+    else if (detailView.classList.contains('open')) closeDetail();
+});
+
+/* Tasto indietro/avanti del browser */
 window.addEventListener('popstate', e => {
-    e.state?.cat ? openDetail(e.state.cat) : closeDetail();
+    e.state?.cat ? openDetail(e.state.cat, 'none') : closeDetail(false);
 });
 
 /* Caricamento diretto con ?cat=... nell'URL */
 (function () {
     const cat = new URLSearchParams(window.location.search).get('cat');
-    if (cat && PROJECTS[cat]) openDetail(cat);
+    if (cat && PROJECTS[cat]) openDetail(cat, 'replace');
 })();
-
-/* ══════════════════════════════════════════════════════════════════
-   NAVBAR — link attivo
-   ══════════════════════════════════════════════════════════════════ */
-(function () {
-    const file = window.location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('[data-nav]').forEach(a => {
-        const active = a.dataset.nav === 'projects'
-            ? file === 'projects.html'
-            : a.getAttribute('href').split('?')[0] === file;
-        if (active) a.classList.add('nav-active');
-    });
-})();
-
-/* ══════════════════════════════════════════════════════════════════
-   HAMBURGER MOBILE
-   ══════════════════════════════════════════════════════════════════ */
-const hamburger  = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobile-menu');
-
-hamburger.addEventListener('click', () => {
-    const open = hamburger.classList.toggle('is-open');
-    mobileMenu.classList.toggle('hidden',  !open);
-    mobileMenu.classList.toggle('flex',     open);
-    mobileMenu.classList.toggle('is-open',  open);
-    document.body.style.overflow = open ? 'hidden' : '';
-});
-
-mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    hamburger.classList.remove('is-open');
-    mobileMenu.classList.remove('is-open', 'flex');
-    mobileMenu.classList.add('hidden');
-    document.body.style.overflow = '';
-}));
-
-/* ══════════════════════════════════════════════════════════════════
-   SCRAMBLE — link navbar desktop
-   ══════════════════════════════════════════════════════════════════ */
-(function () {
-    const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
-    document.querySelectorAll('header.hidden nav a').forEach(link => {
-        const orig = link.textContent.trim();
-        let tw = null;
-
-        const spans = txt => {
-            link.innerHTML = '';
-            return [...txt].map(ch => {
-                const s = document.createElement('span');
-                s.className = 'scramble-char';
-                s.textContent = ch;
-                link.appendChild(s);
-                return s;
-            });
-        };
-
-        spans(orig);
-
-        link.addEventListener('mouseenter', () => {
-            if (tw) tw.kill();
-            spans(orig).forEach((s, i) => {
-                if (orig[i] === ' ') return;
-                tw = gsap.to(s, {
-                    duration: 0.03,
-                    repeat:   6 + Math.floor(Math.random() * 4),
-                    delay:    i * 0.025,
-                    onRepeat:   () => { s.textContent = ABC[Math.floor(Math.random() * ABC.length)]; },
-                    onComplete: () => { s.textContent = orig[i]; }
-                });
-            });
-        });
-    });
-})();
-
 </script>
 </body>
 </html>

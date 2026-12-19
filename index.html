@@ -3,10 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Clarietta</title>
-    <style>@import url("https://use.typekit.net/bkd5uaz.css");</style>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <title>Clarietta — Photographer &amp; Graphic Designer</title>
+    <meta name="description" content="Clarietta is a graphic designer and photographer. Portfolio of landscape, street, portrait, fashion and fine art photography.">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://clariettaa.github.io/portfolio/">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Clarietta">
+    <meta property="og:title" content="Clarietta — Photographer &amp; Graphic Designer">
+    <meta property="og:description" content="Clarietta is a graphic designer and photographer. Portfolio of landscape, street, portrait, fashion and fine art photography.">
+    <meta property="og:url" content="https://clariettaa.github.io/portfolio/">
+    <meta property="og:image" content="https://clariettaa.github.io/portfolio/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="This is Clarietta — photographer and graphic designer">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/bkd5uaz.css">
+    <link rel="stylesheet" href="css/site.css">
     <style>
         html {
             height: 100%;
@@ -27,83 +44,17 @@
             touch-action: none; /* la home è statica, niente pan/scroll del documento */
         }
 
-        .font-title    { font-family: "aktiv-grotesk", sans-serif; font-weight: 400; font-size: 5vw; line-height: 1; letter-spacing: -0.02em; }
-        .font-title2   { font-family: "aktiv-grotesk", sans-serif; font-weight: 400; font-size: 1.5vw; line-height: 1; letter-spacing: -0.01em; }
-        .font-subtitle { font-family: "aktiv-grotesk", sans-serif; font-weight: 400; font-size: 1vw; line-height: 1; letter-spacing: -0.01em; }
         @media (max-width: 1024px) {
-            .font-subtitle { font-size: 2vmin !important; }
-            .font-title2   { font-size: 4.5vmin !important; }
-            .font-title    { font-size: 15vmin !important; }
+            .font-title { font-size: 15vmin !important; }
         }
-
-        /* ── Voci del menu mobile: font dedicato, niente conflitti con
-           utility Tailwind !important (es. !text-[10vw]) che altrimenti
-           vincerebbero sempre, ignorando qualunque fix vmin. vmin si adatta
-           correttamente sia in verticale che in orizzontale. ── */
-        .menu-item-title {
-            font-family: "aktiv-grotesk", sans-serif;
-            font-weight: 400;
-            letter-spacing: -0.02em;
-            line-height: 1;
-            font-size: 9vmin;
-        }
-        @media (max-height: 420px) {
-            .menu-item-title { font-size: 6vmin; } /* landscape molto basso */
-        }
-        #mobile-menu { overflow-y: auto; } /* se le voci non ci stanno in altezza, scrollano invece di sovrapporsi */
-
-        /* ── Su dispositivi touch (telefoni/tablet), la navbar resta sempre
-           quella mobile con hamburger, indipendentemente dall'orientamento:
-           altrimenti in orizzontale la larghezza può superare il breakpoint
-           "md" e far comparire per errore la navbar desktop. ── */
-        @media (hover: none) and (pointer: coarse) {
-            header.md\:grid { display: none !important; }
-            header.md\:hidden { display: flex !important; }
-        }
-
-        .scramble-char { display: inline-block; }
-        .nav-active { color: #fff !important; }
-
-        #hamburger span { transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease; }
-        #hamburger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); background: #fff; }
-        #hamburger.is-open span:nth-child(2) { opacity: 0; }
-        #hamburger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); background: #fff; }
-
-
-        /* ══ Loader ══ */
-        #loader {
-            position: fixed;
-            inset: 0;
-            background: black;
-            z-index: 99999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-        }
-        #loader.is-done {
-            transition: opacity 0.6s ease;
-            opacity: 0;
-        }
-        #mobile-menu { transition: opacity 0.35s ease; }
-        #mobile-menu.is-open { opacity: 1; pointer-events: auto; }
 
         /* ══ Hero: altezza reale della viewport, non 100vh statico ══ */
         #hero {
             height: 100vh;   /* fallback per browser che non supportano dvh */
             height: 100dvh;
         }
-
-        /* evidenzia testo con mouse :) */
-        ::selection {
-            background: #CCFF00;
-            color: #000;
-        }
-        ::-moz-selection {
-            background: #CCFF00;
-            color: #000;
-        }
     </style>
+    <link rel="stylesheet" href="css/tailwind.css">
 </head>
 
 <body class="antialiased">
@@ -121,9 +72,9 @@
                 <a href="gallery.html" data-nav="gallery"  class="font-subtitle hover:text-white transition-colors duration-200">GALLERY</a>
             </div>
         </nav>
-        <h1 class="text-center">
+        <div class="text-center">
             <a href="index.html" data-nav="home" class="font-subtitle inline-block">CLARIETTA</a>
-        </h1>
+        </div>
         <nav class="pr-8 flex justify-end">
             <div class="flex items-center gap-10 text-white/50">
                 <a href="about.html" data-nav="about" class="font-subtitle hover:text-white transition-colors duration-200">ABOUT</a>
@@ -132,77 +83,79 @@
         </nav>
     </header>
 
-
     <!-- ── Header mobile ── -->
     <header class="md:hidden fixed top-0 left-0 w-full h-[52px] flex items-center px-5 z-[10002]">
         <a href="index.html" data-nav="home" class="!font-subtitle absolute left-1/2 -translate-x-1/2">CLARIETTA</a>
-        <button id="hamburger" aria-label="Menu"
-        class="ml-auto flex flex-col gap-[5px] cursor-pointer p-2 z-[10001] bg-transparent border-0">
-        <span class="block w-[22px] h-px bg-white/60"></span>
-        <span class="block w-[22px] h-px bg-white/60"></span>
-        <span class="block w-[22px] h-px bg-white/60"></span>
-    </button>
-</header>
+        <button id="hamburger" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"
+                class="ml-auto flex flex-col gap-[5px] cursor-pointer p-2 z-[10001] bg-transparent border-0">
+            <span class="block w-[22px] h-px bg-white/60"></span>
+            <span class="block w-[22px] h-px bg-white/60"></span>
+            <span class="block w-[22px] h-px bg-white/60"></span>
+        </button>
+    </header>
 
-<div id="mobile-menu" role="dialog" aria-modal="true"
-class="hidden fixed inset-0 bg-black z-[10000] flex-col p-5 justify-end items-start gap-3 opacity-0 pointer-events-none">
-<a href="index.html"    data-nav="home"     class="menu-item-title text-white/30 hover:text-white transition-none">HOME</a>
-<a href="projects.html" data-nav="projects" class="menu-item-title text-white/30 hover:text-white transition-none">PROJECTS</a>
-<a href="gallery.html"  data-nav="gallery"  class="menu-item-title text-white/30 hover:text-white transition-none">GALLERY</a>
-<a href="about.html"    data-nav="about"    class="menu-item-title text-white/30 hover:text-white transition-none">ABOUT</a>
-<a href="contact.html"  data-nav="contact"  class="menu-item-title text-white/30 hover:text-white transition-none">CONTACT</a>
-</div>
+    <div id="mobile-menu" role="dialog" aria-modal="true"
+         class="hidden fixed inset-0 bg-black z-[10000] flex-col p-5 justify-end items-start gap-3 opacity-0 pointer-events-none">
+        <a href="index.html"    data-nav="home"     class="menu-item-title text-white/30 hover:text-white transition-none">HOME</a>
+        <a href="projects.html" data-nav="projects" class="menu-item-title text-white/30 hover:text-white transition-none">PROJECTS</a>
+        <a href="gallery.html"  data-nav="gallery"  class="menu-item-title text-white/30 hover:text-white transition-none">GALLERY</a>
+        <a href="about.html"    data-nav="about"    class="menu-item-title text-white/30 hover:text-white transition-none">ABOUT</a>
+        <a href="contact.html"  data-nav="contact"  class="menu-item-title text-white/30 hover:text-white transition-none">CONTACT</a>
+    </div>
 
-<!-- ── Hero ── -->
-<section id="hero" class="relative z-[5] flex justify-center items-end pb-0.5 px-3">
-    <div class="flex flex-col w-full max-w-[100vw]">
+    <!-- ── Hero ── -->
+    <section id="hero" class="relative z-[5] flex justify-center items-end pb-0.5 px-3">
+        <div class="flex flex-col w-full max-w-[100vw]">
 
-        <div id="hero-title-wrap" class="max-sm:absolute max-sm:top-1/2 max-sm:left-1/2 max-sm:-translate-x-1/2 max-sm:-translate-y-1/2 max-sm:w-full max-sm:text-center">
-            <div id="hero-title" class="font-title text-[15vw] relative leading-[0.9] z-[100] max-sm:text-center" style="opacity:0"></div>
-        </div>
+            <div id="hero-title-wrap" class="max-sm:absolute max-sm:top-1/2 max-sm:left-1/2 max-sm:-translate-x-1/2 max-sm:-translate-y-1/2 max-sm:w-full max-sm:text-center">
+                <h1 id="hero-title" class="font-title text-[15vw] relative leading-[0.9] z-[100] max-sm:text-center" style="opacity:0">This is Clarietta</h1>
+            </div>
 
-        <div class="font-title2 uppercase text-center sm:text-right justify-center">unfortunately, she has a camera</div>
+            <div class="font-title2 uppercase text-center sm:text-right justify-center">unfortunately, she has a camera</div>
 
-        <div class="flex justify-start items-center w-full gap-5 pb-3 mt-8 md:mt-0">
-            <!-- Instagram -->
-            <a href="https://www.instagram.com/clariettaa?igsh=dDBoMndqNGRxNGgz" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity z-[100]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-7 md:h-7">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-            </a>
+            <div class="flex justify-start items-center w-full gap-5 pb-3 mt-8 md:mt-0">
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/clariettaa?igsh=dDBoMndqNGRxNGgz" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:opacity-70 transition-opacity z-[100]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-7 md:h-7">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
 
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/clara-corti-502a0b3a8?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity z-[100]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-7 md:h-7">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <line x1="7" y1="10" x2="7" y2="17"></line>
-                    <line x1="7" y1="6.5" x2="7" y2="6.51"></line>
-                    <path d="M11 17v-4.5a2.5 2.5 0 0 1 5 0V17"></path>
-                    <line x1="11" y1="10" x2="11" y2="17"></line>
-                </svg>
-            </a>
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/clara-corti-502a0b3a8?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:opacity-70 transition-opacity z-[100]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-7 md:h-7">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <line x1="7" y1="10" x2="7" y2="17"></line>
+                        <line x1="7" y1="6.5" x2="7" y2="6.51"></line>
+                        <path d="M11 17v-4.5a2.5 2.5 0 0 1 5 0V17"></path>
+                        <line x1="11" y1="10" x2="11" y2="17"></line>
+                    </svg>
+                </a>
 
-            <!-- Gmail -->
-            <a href="mailto:clarietta.gd@gmail.com" class="hover:opacity-70 transition-opacity z-[100]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-7 md:h-7">
-                    <rect x="2" y="4" width="20" height="16" rx="3" ry="3"></rect>
-                    <path d="M2 6.5l10 7 10-7"></path>
-                </svg>
-            </a>
+                <!-- Gmail -->
+                <a href="mailto:clarietta.gd@gmail.com" aria-label="Email" class="hover:opacity-70 transition-opacity z-[100]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 md:w-7 md:h-7">
+                        <rect x="2" y="4" width="20" height="16" rx="3" ry="3"></rect>
+                        <path d="M2 6.5l10 7 10-7"></path>
+                    </svg>
+                </a>
 
-            <div class="flex-1 min-w-0 relative z-[100] flex flex-col items-end gap-1">
-                <footer class="font-subtitle uppercase text-right text-[0.7rem] sm:text-xs z-[100] text-white/70">
-                    © 2026 Clarietta - All Rights Reserved
-                </footer>
+                <div class="flex-1 min-w-0 relative z-[100] flex flex-col items-end gap-1">
+                    <footer class="font-subtitle uppercase text-right text-[0.7rem] sm:text-xs z-[100] text-white/70">
+                        © 2026 Clarietta - All Rights Reserved
+                    </footer>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<script>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/site.js"></script>
+    <script>
+    /* ══ Loader + titolo animato ══ */
     (() => {
         const loader  = document.getElementById('loader');
         const counter = document.getElementById('loader-counter');
@@ -210,279 +163,169 @@ class="hidden fixed inset-0 bg-black z-[10000] flex-col p-5 justify-end items-st
 
         // Due righe: "THIS IS" e "CLARIETTA", ognuna con le lettere splittate
         const lines = ['THIS IS', 'CLARIETTA'];
-        titleEl.innerHTML = lines.map(line =>
-        '<div style="display:block">' +
+        // Il testo completo resta leggibile per Google e screen reader;
+        // le lettere animate sono solo decorative (aria-hidden).
+        titleEl.innerHTML = '<span class="sr-only">This is Clarietta</span>' + lines.map(line =>
+            '<div style="display:block" aria-hidden="true">' +
             line.split('').map(ch =>
-            ch === ' '
-            ? '<span class="tl" style="display:inline-block;width:0.35em">&nbsp;</span>'
-            : `<span class="tl" style="opacity:0;display:inline-block">${ch}</span>`
+                ch === ' '
+                    ? '<span class="tl" style="display:inline-block;width:0.35em">&nbsp;</span>'
+                    : `<span class="tl" style="opacity:0;display:inline-block">${ch}</span>`
             ).join('') +
             '</div>'
-            ).join('');
+        ).join('');
 
-            const letters = titleEl.querySelectorAll('.tl');
+        const letters = titleEl.querySelectorAll('.tl');
 
-            // Durata totale: 2000–3000ms random
-            const duration = 2000 + Math.random() * 1000;
-            const start    = performance.now();
+        // Durata totale: 2000–3000ms random
+        const duration = 2000 + Math.random() * 1000;
+        const start    = performance.now();
 
-            // Counter da 0 a 100
-            const tick = (now) => {
-                const elapsed  = now - start;
-                const progress = Math.min(elapsed / duration, 1);
+        // Counter da 0 a 100
+        const tick = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 2); // ease-out
+            counter.textContent = Math.floor(eased * 100);
 
-                // Curva ease-out per il counter
-                const eased = 1 - Math.pow(1 - progress, 2);
-                counter.textContent = Math.floor(eased * 100);
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            } else {
+                counter.textContent = '100';
+                loader.classList.add('is-done');
+                loader.addEventListener('transitionend', () => loader.remove(), { once: true });
 
-                if (progress < 1) {
-                    requestAnimationFrame(tick);
-                } else {
-                    counter.textContent = '100';
-                    // Fade out loader
-                    loader.classList.add('is-done');
-                    loader.addEventListener('transitionend', () => loader.remove(), { once: true });
-
-                    // Mostra il titolo e anima lettera per lettera con GSAP
-                    titleEl.style.opacity = '1';
-                    gsap.fromTo(letters,
+                // Mostra il titolo e anima lettera per lettera con GSAP
+                titleEl.style.opacity = '1';
+                gsap.fromTo(letters,
                     { opacity: 0, y: 8 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.04,
-                        stagger: 0.055,
-                        ease: 'power2.out',
-                        delay: 0.1
-                    }
-                    );
-                }
-            };
-            requestAnimationFrame(tick);
-        })();
+                    { opacity: 1, y: 0, duration: 0.04, stagger: 0.055, ease: 'power2.out', delay: 0.1 }
+                );
+            }
+        };
+        requestAnimationFrame(tick);
+    })();
 
-        /* ══ Spawning immagini sull'hero ══ */
-        (() => {
-            const hero = document.getElementById('hero');
-            if (!hero) return;
+    /* ══ Spawning immagini sull'hero ══ */
+    (() => {
+        const hero = document.getElementById('hero');
+        if (!hero) return;
 
-            const imgs = [
-            'images/fine-art/fine-art-13.webp',
-            'images/fine-art/fine-art-01.webp',
-            'images/fine-art/fine-art-02.webp',
-            'images/portraits/portraits-13.webp',
-            'images/fine-art/fine-art-03.webp',
-            'images/fine-art/fine-art-04.webp',
-            'images/fine-art/fine-art-05.webp',
-            'images/portraits/portraits-22.webp',
-            'images/fine-art/fine-art-06.webp',
-            'images/fine-art/fine-art-07.webp',
-            'images/portraits/portraits-02.webp',
-            'images/fine-art/fine-art-08.webp',
-            'images/fine-art/fine-art-09.webp',
-            'images/portraits/portraits-21.webp',
-            'images/fine-art/fine-art-10.webp',
-            'images/fine-art/fine-art-11.webp',
-            'images/fine-art/fine-art-12.webp'
-            ];
-            imgs.forEach(src => (new Image()).src = src);
+        const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-            const wrap = document.createElement('div');
-            wrap.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:1;contain:layout style paint';
-            document.body.appendChild(wrap);
+        // Larghezza: su desktop resta in vw. Su touch usiamo vmin (si adatta
+        // alla dimensione PIÙ CORTA dello schermo), con un tetto in px per
+        // non diventare enorme su tablet in landscape.
+        const imgWidthVw = isTouch ? 'min(55vmin, 320px)' : '25vw';
 
-            const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        // Versione ridimensionata adatta alla larghezza reale in pixel:
+        // 640px se basta, altrimenti 1280px (schermi grandi o retina).
+        const cssW = isTouch
+            ? Math.min(Math.min(innerWidth, innerHeight) * 0.55, 320)
+            : innerWidth * 0.25;
+        const size = cssW * (window.devicePixelRatio || 1) > 640 ? 'md' : 'sm';
+        const imgs = window.SITE_DATA.hero.map(id => SITE.img(id, size));
 
-            // Larghezza: su desktop resta in vw. Su touch usiamo vmin (si adatta
-            // alla dimensione PIÙ CORTA dello schermo, quindi in orizzontale
-            // si basa sull'altezza e non "esplode"), con un tetto massimo in px
-            // per non diventare comunque enorme su tablet in landscape.
-            const imgWidthVw = isTouch ? 'min(55vmin, 320px)' : '25vw';
+        // Precarica in background, dopo il caricamento della pagina,
+        // così non compete con font e script iniziali.
+        const preload = () => imgs.forEach(src => { const i = new Image(); i.decoding = 'async'; i.src = src; });
+        if (document.readyState === 'complete') preload();
+        else window.addEventListener('load', preload, { once: true });
 
-            // Timing: su touch (mobile/tablet) comparsa più rapida e fluida, ma resta visibile 2s pieni
-            const THROTTLE_MS   = isTouch ? 90   : 170;   // intervallo minimo tra due spawn
-            const FADE_IN_MS    = isTouch ? 180  : 300;   // durata comparsa
-            const HOLD_MS       = 2000;                   // quanto resta visibile prima di sparire (2s)
-            const FADE_OUT_MS   = isTouch ? 260  : 500;   // durata scomparsa
-            const EASE_IN       = 'cubic-bezier(.16,1,.3,1)';   // easing più scattante e fluido in entrata
-            const EASE_OUT      = 'cubic-bezier(.7,0,.84,0)';   // easing rapido in uscita
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:1;contain:layout style paint';
+        document.body.appendChild(wrap);
 
-            // Su touch usiamo qualche elemento in più nel pool: riduce la frequenza con
-            // cui un'immagine viene riciclata mentre la sua dissolvenza precedente
-            // non è ancora finita del tutto (causa tipica del micro-flicker su mobile).
-            const POOL_SIZE = isTouch ? 7 : 5;
+        // Timing: su touch comparsa più rapida e fluida, ma resta visibile 2s pieni
+        const THROTTLE_MS   = isTouch ? 90   : 170;   // intervallo minimo tra due spawn
+        const FADE_IN_MS    = isTouch ? 180  : 300;   // durata comparsa
+        const HOLD_MS       = 2000;                   // quanto resta visibile prima di sparire
+        const FADE_OUT_MS   = isTouch ? 260  : 500;   // durata scomparsa
+        const EASE_IN       = 'cubic-bezier(.16,1,.3,1)';
+        const EASE_OUT      = 'cubic-bezier(.7,0,.84,0)';
 
-            const pool = Array.from({ length: POOL_SIZE }, () => {
-                const el = document.createElement('img');
-                el.style.cssText = `position:absolute;width:${imgWidthVw};height:auto;pointer-events:none;opacity:0;will-change:transform,opacity;transform:translate(-50%,-50%)`;
-                if (isTouch) {
-                    // Fix flicker su mobile: forza un layer di compositing GPU stabile
-                    el.style.backfaceVisibility  = 'hidden';
-                    el.style.webkitBackfaceVisibility = 'hidden';
-                    el.decoding = 'async';
-                }
-                wrap.appendChild(el);
-                return { el, t: null };
-            });
+        // Su touch qualche elemento in più nel pool: riduce il micro-flicker
+        // dovuto al riciclo di un'immagine ancora in dissolvenza.
+        const POOL_SIZE = isTouch ? 7 : 5;
 
-            // Stringhe di transform: su touch usiamo translate3d (compositing GPU più
-            // stabile, evita il flicker), su desktop lasciamo esattamente com'era prima.
-            const T_BASE = isTouch ? 'translate3d(-50%,-50%,0)'         : 'translate(-50%,-50%)';
-            const T_OUT  = isTouch ? 'translate3d(-50%,-50%,0) scale(.92)' : 'translate(-50%,-50%) scale(.92)';
-
-            let pi = 0, ii = 0, last = 0;
-
-            const spawn = (x, y) => {
-                const now = performance.now();
-                if (now - last < THROTTLE_MS) return;
-                last = now;
-
-                const item = pool[pi]; pi = (pi + 1) % pool.length;
-                clearTimeout(item.t);
-
-                const el = item.el;
-                el.src = imgs[ii]; ii = (ii + 1) % imgs.length;
-                Object.assign(el.style, {
-                    left: x + 'px', top: y + 'px',
-                    opacity: '0', transform: T_BASE, transition: 'none'
-                });
-                void el.offsetWidth;
-
-                requestAnimationFrame(() => {
-                    el.style.transition = `opacity ${FADE_IN_MS}ms ${EASE_IN}, transform ${FADE_IN_MS}ms ${EASE_IN}`;
-                    el.style.opacity = '1';
-                });
-
-                item.t = setTimeout(() => {
-                    el.style.transition = `opacity ${FADE_OUT_MS}ms ${EASE_OUT}, transform ${FADE_OUT_MS}ms ${EASE_OUT}`;
-                    el.style.opacity = '0';
-                    el.style.transform = T_OUT;
-                }, HOLD_MS);
-            };
-
+        const pool = Array.from({ length: POOL_SIZE }, () => {
+            const el = document.createElement('img');
+            el.alt = '';
+            el.decoding = 'async';
+            el.style.cssText = `position:absolute;width:${imgWidthVw};height:auto;pointer-events:none;opacity:0;will-change:transform,opacity;transform:translate(-50%,-50%)`;
             if (isTouch) {
-                /* ── Touch/mobile: spawn automatico in posizioni casuali ──
-                   (la larghezza è già impostata correttamente in fase di
-                   creazione del pool con min(55vmin,320px): qui non va
-                   più sovrascritta con un valore fisso in vw, altrimenti
-                   in orizzontale l'immagine torna a diventare enorme) ── */
-
-                const spawnRandom = () => {
-                    // Margine per non uscire troppo dai bordi
-                    const margin = 80;
-                    const x = margin + Math.random() * (window.innerWidth  - margin * 2);
-                    const y = margin + Math.random() * (window.innerHeight - margin * 2);
-                    spawn(x, y);
-                    // Intervallo variabile più ravvicinato per un effetto più fluido e vivace
-                    setTimeout(spawnRandom, 450 + Math.random() * 450);
-                };
-
-                // Prima spawn quasi immediata
-                setTimeout(spawnRandom, 100);
-
-            } else {
-                /* ── Desktop: spawn al movimento del mouse ── */
-                hero.addEventListener('mousemove',  e => spawn(e.clientX, e.clientY), { passive: true });
-                hero.addEventListener('mouseleave', () => pool.forEach(({ el, t }) => {
-                    clearTimeout(t);
-                    el.style.opacity = '0';
-                }));
+                // Fix flicker su mobile: forza un layer di compositing GPU stabile
+                el.style.backfaceVisibility = 'hidden';
+                el.style.webkitBackfaceVisibility = 'hidden';
             }
-        })();
+            wrap.appendChild(el);
+            return { el, t: null };
+        });
 
-        /* ══ Navbar — stato attivo ══ */
-        (function setNavActive() {
-            const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-            document.querySelectorAll('[data-nav]').forEach(link => {
-                const navKey = link.dataset.nav;
-                const isActive = navKey === 'home'
-                ? (currentFile === 'index.html' || currentFile === '')
-                : link.getAttribute('href').split('?')[0] === currentFile;
-                if (isActive) link.classList.add('nav-active');
+        const T_BASE = isTouch ? 'translate3d(-50%,-50%,0)'            : 'translate(-50%,-50%)';
+        const T_OUT  = isTouch ? 'translate3d(-50%,-50%,0) scale(.92)' : 'translate(-50%,-50%) scale(.92)';
+
+        let pi = 0, ii = 0, last = 0;
+
+        const spawn = (x, y) => {
+            const now = performance.now();
+            if (now - last < THROTTLE_MS) return;
+            last = now;
+
+            const item = pool[pi]; pi = (pi + 1) % pool.length;
+            clearTimeout(item.t);
+
+            const el = item.el;
+            el.src = imgs[ii]; ii = (ii + 1) % imgs.length;
+            Object.assign(el.style, {
+                left: x + 'px', top: y + 'px',
+                opacity: '0', transform: T_BASE, transition: 'none'
             });
-        })();
+            void el.offsetWidth;
 
-        /* ══ Hamburger menu mobile ══ */
-        const hamburger  = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobile-menu');
+            requestAnimationFrame(() => {
+                el.style.transition = `opacity ${FADE_IN_MS}ms ${EASE_IN}, transform ${FADE_IN_MS}ms ${EASE_IN}`;
+                el.style.opacity = '1';
+            });
 
-        hamburger.addEventListener('click', () => {
-            const open = hamburger.classList.toggle('is-open');
-            if (open) {
-                mobileMenu.classList.remove('hidden');
-                mobileMenu.classList.add('flex');
-            } else {
-                mobileMenu.classList.add('hidden');
-                mobileMenu.classList.remove('flex');
+            item.t = setTimeout(() => {
+                el.style.transition = `opacity ${FADE_OUT_MS}ms ${EASE_OUT}, transform ${FADE_OUT_MS}ms ${EASE_OUT}`;
+                el.style.opacity = '0';
+                el.style.transform = T_OUT;
+            }, HOLD_MS);
+        };
+
+        if (isTouch) {
+            /* ── Touch/mobile: spawn automatico in posizioni casuali ── */
+            const spawnRandom = () => {
+                const margin = 80; // per non uscire troppo dai bordi
+                const x = margin + Math.random() * (window.innerWidth  - margin * 2);
+                const y = margin + Math.random() * (window.innerHeight - margin * 2);
+                spawn(x, y);
+                setTimeout(spawnRandom, 450 + Math.random() * 450);
+            };
+            setTimeout(spawnRandom, 100);
+        } else {
+            /* ── Desktop: spawn al movimento del mouse ── */
+            hero.addEventListener('mousemove',  e => spawn(e.clientX, e.clientY), { passive: true });
+            hero.addEventListener('mouseleave', () => pool.forEach(({ el, t }) => {
+                clearTimeout(t);
+                el.style.opacity = '0';
+            }));
+        }
+    })();
+
+    /* ══ Click su CLARIETTA in home: scrolla all'hero invece di ricaricare ══ */
+    (() => {
+        const brandLink = document.querySelector('header a.inline-block[data-nav="home"]');
+        if (!brandLink) return;
+        brandLink.addEventListener('click', e => {
+            const onIndex = window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/');
+            if (onIndex) {
+                e.preventDefault();
+                document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-            mobileMenu.classList.toggle('is-open', open);
-            document.body.style.overflow = open ? 'hidden' : '';
         });
-
-        hamburger.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') hamburger.click();
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => {
-                hamburger.classList.remove('is-open');
-                mobileMenu.classList.remove('is-open', 'flex');
-                mobileMenu.classList.add('hidden');
-                document.body.style.overflow = '';
-            });
-        });
-
-        /* ══ Scramble GSAP sui link desktop ══ */
-        (() => {
-            const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
-            document.querySelectorAll('header:not(#mobile-menu) nav a').forEach(link => {
-                const original = link.textContent.trim();
-                let tween = null;
-
-                const buildSpans = (text) => {
-                    link.innerHTML = '';
-                    return text.split('').map(ch => {
-                        const span = document.createElement('span');
-                        span.className = 'scramble-char';
-                        span.textContent = ch;
-                        link.appendChild(span);
-                        return span;
-                    });
-                };
-
-                buildSpans(original);
-
-                link.addEventListener('mouseenter', () => {
-                    if (tween) tween.kill();
-                    const spans = buildSpans(original);
-                    spans.forEach((span, i) => {
-                        if (original[i] === ' ') return;
-                        const maxIter = 6 + Math.floor(Math.random() * 4);
-                        tween = gsap.to(span, {
-                            duration: 0.03,
-                            repeat: maxIter,
-                            delay: i * 0.025,
-                            onRepeat:   () => { span.textContent = CHARS[Math.floor(Math.random() * CHARS.length)]; },
-                            onComplete: () => { span.textContent = original[i]; }
-                        });
-                    });
-                });
-            });
-        })();
-
-        /* ══ Click su CLARIETTA in home: scrolla all'hero invece di ricaricare ══ */
-        (() => {
-            const brandLink = document.querySelector('h1 a[data-nav="home"]');
-            if (!brandLink) return;
-            brandLink.addEventListener('click', e => {
-                const onIndex = window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/');
-                if (onIndex) {
-                    e.preventDefault();
-                    document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        })();
+    })();
     </script>
 
 </body>

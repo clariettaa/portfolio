@@ -1,0 +1,92 @@
+/* ══════════════════════════════════════════════════════════════════
+   Stili condivisi da tutte le pagine (header, menu mobile, font, loader).
+   Gli stili specifici di una pagina restano nel suo <style>.
+   ══════════════════════════════════════════════════════════════════ */
+
+.font-title    { font-family: "aktiv-grotesk", sans-serif; font-weight: 400; font-size: 5vw;   line-height: 1; letter-spacing: -0.02em; }
+.font-title2   { font-family: "aktiv-grotesk", sans-serif; font-weight: 400; font-size: 1.5vw; line-height: 1; letter-spacing: -0.01em; }
+.font-subtitle { font-family: "aktiv-grotesk", sans-serif; font-weight: 400; font-size: 1vw;   line-height: 1; letter-spacing: -0.01em; }
+@media (max-width: 1024px) {
+    .font-subtitle { font-size: 2vmin !important; }
+    .font-title2   { font-size: 4.5vmin !important; }
+    .font-title    { font-size: 10vmin !important; }
+}
+
+/* ── Voci del menu mobile: font dedicato in vmin, così si adatta
+   correttamente sia in verticale che in orizzontale. ── */
+.menu-item-title {
+    font-family: "aktiv-grotesk", sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-size: 9vmin;
+}
+@media (max-height: 420px) {
+    .menu-item-title { font-size: 6vmin; } /* landscape molto basso */
+}
+
+/* ── Su dispositivi touch (telefoni/tablet), la navbar resta sempre
+   quella mobile con hamburger, indipendentemente dall'orientamento:
+   altrimenti in orizzontale la larghezza può superare il breakpoint
+   "md" e far comparire per errore la navbar desktop. ── */
+@media (hover: none) and (pointer: coarse) {
+    header.md\:grid   { display: none !important; }
+    header.md\:hidden { display: flex !important; }
+}
+
+.scramble-char { display: inline-block; }
+.nav-active    { color: #fff !important; }
+
+/* ── Hamburger + menu mobile ── */
+#hamburger span { transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease; }
+#hamburger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); background: #fff; }
+#hamburger.is-open span:nth-child(2) { opacity: 0; }
+#hamburger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); background: #fff; }
+#mobile-menu { overflow-y: auto; transition: opacity 0.35s ease; } /* se le voci non ci stanno in altezza, scrollano */
+#mobile-menu.is-open { opacity: 1; pointer-events: auto; }
+
+/* ── Loader (home e gallery) ── */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+#loader.is-done {
+    transition: opacity 0.6s ease;
+    opacity: 0;
+}
+
+/* ── Lightbox (gallery e projects) ── */
+#lightbox {
+    position: fixed; inset: 0; z-index: 8000;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0); opacity: 0; pointer-events: none;
+    transition: background .4s, opacity .4s;
+}
+#lightbox.is-open { background: rgba(0,0,0,.95); opacity: 1; pointer-events: auto; }
+#lightbox img {
+    max-width: 90vw; max-height: 90vh; object-fit: contain;
+    transform: scale(.92); transition: transform .4s cubic-bezier(.22,1,.36,1);
+}
+#lightbox.is-open img { transform: scale(1); }
+
+/* Testo invisibile ma letto da Google e dagli screen reader
+   (titoli di pagina, testi animati lettera per lettera). */
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* evidenzia testo con mouse :) */
+::selection      { background: #CCFF00; color: #000; }
+::-moz-selection { background: #CCFF00; color: #000; }
