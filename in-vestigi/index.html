@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>in/vestigi — Clara Corti</title>
+<!-- Font dei testi: Neue Haas Grotesk Text da Adobe Fonts. Aggiungilo al tuo kit e incolla qui il link del kit:
+<link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css"> -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root { --bg:#000000; --fg:#FFFFFF; --dim:#757575; --mono:'DejaVu Sans Mono',Menlo,Consolas,monospace;
+          --logo:'Akzidenz-Grotesk Next','Akzidenz-Grotesk Pro','Akzidenz-Grotesk','Helvetica Neue',Arial,sans-serif;
+          --testo:'neue-haas-grotesk-text','Neue Haas Grotesk Text','Neue Haas Grotesk Text Pro','Neue Haas Unica','Helvetica Neue',Arial,sans-serif; }
+  .logo { font-family:var(--logo); font-weight:700; letter-spacing:-.07em; text-transform:lowercase; white-space:nowrap; }
+  .logo b { font-weight:900; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html.lenis { height:auto; } .lenis.lenis-smooth { scroll-behavior:auto; }
+  body { background:var(--bg); color:var(--fg); font-family:var(--testo); font-weight:400; font-style:normal; letter-spacing:-0.02em; overflow-x:hidden; }
+  body * { font-family:var(--testo) !important; font-weight:400 !important; letter-spacing:-0.02em !important; }
+  body.bloccato { overflow:hidden; }
+  a { color:inherit; }
+
+  /* intestazione */
+  header { position:fixed; inset:0 0 auto 0; text-transform:uppercase; display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+           padding:26px 32px; z-index:20; font-size:12px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; mix-blend-mode:difference; }
+  header .marchio { display:block; width:92px; color:#fff; } .marchio svg, h1 svg { display:block; width:100%; height:auto; }
+  footer .marchio { width:80px; color:#757575; }
+  header nav { justify-self:end; } header nav a { margin-left:28px; text-decoration:none; color:rgba(255,255,255,.5); transition:color .2s; }
+  header nav.sx { justify-self:start; } header nav.sx a { margin:0 28px 0 0; }
+  header nav a:hover { color:#fff; }
+  .scramble-char { display:inline-block; }
+  .parola { display:inline-block; white-space:nowrap; } .lettera { display:inline-block; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  #loader { position:fixed; inset:0; background:#000; z-index:99999; display:flex; align-items:center; justify-content:center; pointer-events:none; color:#fff; font-size:13px; }
+  #loader.is-done { transition:opacity .6s ease; opacity:0; }
+
+  /* home */
+  #home { position:relative; height:100vh; overflow:hidden; }
+  #home .campo { position:absolute; inset:0; }
+  #home .titolo { position:absolute; left:32px; bottom:64px; z-index:2; pointer-events:none; }
+  #home h1 { pointer-events:auto; }
+  #home .titolo { left:32px; right:32px; bottom:32px; top:auto; transform:none; }
+  #home h1 { width:100%; color:#fff; }
+  #home .autrice { color:#757575; }
+  #home h1 b { font-weight:900; }
+  #home p { margin:0 0 20px; max-width:340px; font-size:15px; line-height:1.4; color:#bdbdbd; }
+  #home .scorri { position:absolute; right:32px; bottom:40px; font-size:12px; letter-spacing:.08em; color:var(--dim); text-transform:uppercase; }
+
+  /* opere */
+  #opere { padding:22vh 32px 20vh; }
+  #opere .intro, #progetto h2 { font-size:clamp(24px,3.75vw,60px); line-height:.92; text-transform:uppercase; margin-bottom:12vh; color:#fff; }
+  .griglia { display:grid; grid-template-columns:repeat(2,1fr); gap:12vh 32px; }
+  .opera { cursor:pointer; }
+  .opera:nth-child(even) { margin-top:18vh; }
+  .opera .tela { position:relative; width:100%; aspect-ratio:3/2; overflow:hidden; }
+  .opera .tela { background:#000; }
+  .opera .tela canvas, .opera .tela img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .6s ease-out; }
+  .opera .tela img { opacity:0; }
+  .opera:hover .tela img { opacity:1; }
+  .opera:hover .tela canvas { opacity:0; }
+  /* lente quadrata: ingrandisce 2x la zona sotto il cursore */
+  .lente { position:absolute; left:0; top:0; width:220px; height:220px; margin:-110px 0 0 -110px; pointer-events:none;
+           border:1px dashed rgba(255,255,255,.85); background:#000; overflow:hidden; will-change:transform;
+           opacity:0; transition:opacity .3s; z-index:2; }
+  .opera:hover .lente { opacity:1; }
+  .lente .zoom { position:absolute; left:0; top:0; max-width:none; will-change:transform; }
+  .lente .barra { position:absolute; left:0; right:0; top:0; display:flex; justify-content:space-between; padding:6px 9px;
+                  font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:#fff; background:rgba(31,31,31,.85);
+                  border-bottom:1px dashed rgba(255,255,255,.6); }
+  .lente .sotto { position:absolute; left:0; top:100%; margin-top:8px; font-family:var(--mono); font-size:11px; letter-spacing:.3em; color:#fff; }
+  body.in-lente .cursore { opacity:0 !important; }
+  .opera .tela { cursor:none; }
+  @media (hover:none) { .lente { display:none; } }
+  @media (prefers-reduced-motion: reduce) { .opera .tela canvas, .opera .tela img { transition:none; } }
+
+  #campo { position:fixed; inset:0; width:100vw; height:100vh; z-index:-1; pointer-events:none; }
+  body { background:#000; }
+  /* cursore: un cerchio bianco che inverte i colori sotto di sé */
+  .cursore { position:fixed; left:0; top:0; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%;
+             background:#fff; mix-blend-mode:difference; pointer-events:none; z-index:100; opacity:0;
+             transition:width .3s, height .3s, margin .3s, opacity .3s; }
+  .cursore.grande { width:56px; height:56px; margin:-28px 0 0 -28px; }
+  .cursore.enorme { width:120px; height:120px; margin:-60px 0 0 -60px; }
+  @media (hover:none) { .cursore { display:none; } }
+  .opera h3 { margin-top:16px; font-size:clamp(13px,1.15vw,17px); line-height:1; text-transform:uppercase; }
+  .opera .scheda { position:absolute; right:16px; bottom:16px; width:min(60%,340px); z-index:3; padding:0;
+                   border:1px dashed rgba(255,255,255,.85); opacity:0; transform:translateY(8px);
+                   transition:opacity .35s ease, transform .35s ease; pointer-events:none; font-size:11px; text-transform:uppercase; }
+  .opera .scheda .dentro { display:block; background:rgba(0,0,0,.85); padding:8px 10px; }
+  .opera:hover .scheda { opacity:1; transform:none; }
+  .opera .scheda .dentro div { display:flex; justify-content:space-between; gap:16px; line-height:1.8; }
+  .opera .scheda span:first-child { color:#757575; } .opera .scheda span:last-child { color:#fff; text-align:right; }
+
+  /* testo */
+  #progetto { padding:20vh 32px; }
+  #progetto .testo-progetto { max-width:760px; }
+  .numeri { list-style:none; margin-top:14vh; }
+  .numeri li { display:flex; align-items:baseline; gap:18px; margin-bottom:5vh; }
+  .numeri b { font-size:clamp(32px,5vw,85px); line-height:.9; color:#fff; }
+  .numeri span { font-size:clamp(12px,1vw,15px); color:#bdbdbd; }
+  #progetto p { font-size:clamp(18px,2.2vw,28px); line-height:1.45; }
+  #progetto .riga { display:block; overflow:hidden; }
+  footer { padding:40px 32px; font-size:11px; color:var(--dim); letter-spacing:.1em; text-transform:uppercase; display:flex; justify-content:space-between; }
+
+  /* pannello opera */
+  #pannello { position:fixed; inset:0; z-index:30; background:#FFFFFF; color:#1F1F1F; visibility:hidden;
+              clip-path:inset(100% 0 0 0); display:grid; grid-template-columns:1.4fr 1fr; }
+  #pannello .foto { background:#000; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  #pannello .foto img { max-width:100%; max-height:100vh; display:block; }
+  #pannello .testo { padding:90px 40px 40px; overflow:auto; }
+  #pannello h2 { font-weight:400; text-transform:none !important; font-size:28px; text-transform:uppercase; letter-spacing:.02em; }
+  #pannello .dati { margin:18px 0 28px; font-size:12px; color:#666; line-height:1.8; }
+  #pannello .descr { font-size:14px; line-height:1.7; }
+  #pannello button { position:absolute; top:22px; right:32px; background:none; border:0; font:inherit; font-size:12px;
+                     letter-spacing:.12em; text-transform:uppercase; cursor:pointer; color:#111; }
+
+  @media (max-width:800px) {
+    .griglia { grid-template-columns:1fr; } .opera:nth-child(even) { margin-top:0; }
+    #pannello { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loader"><span id="loader-counter">0</span></div>
+<canvas id="campo" aria-hidden="true"></canvas>
+<div class="cursore" aria-hidden="true"></div>
+<header>
+  <nav class="sx"><a href="#opere">Opere</a></nav>
+  <a href="#home" class="marchio"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 395" role="img" aria-label="in/vestigi"><path fill="currentColor" fill-rule="evenodd" d="M1539.7,393.5C1491.2,387.6 1457.1,369.0 1457.0,348.3C1457.0,338.8 1465.5,334.6 1485.0,334.6C1498.7,334.6 1501.3,335.4 1519.4,346.4C1539.2,358.4 1549.1,361.4 1568.0,361.4C1581.7,361.4 1589.0,359.7 1601.0,353.8C1620.6,344.2 1632.9,324.1 1633.0,301.5C1633.0,286.8 1620.9,275.0 1605.8,275.0C1602.8,275.0 1595.4,276.8 1585.7,279.9C1563.3,287.2 1557.0,288.3 1539.5,288.3C1509.9,288.4 1486.6,281.2 1465.7,265.8C1457.7,259.9 1451.3,257.6 1445.0,258.5C1434.6,260.0 1429.8,264.9 1423.3,280.2C1418.8,290.9 1413.5,297.5 1408.2,299.0C1403.4,300.3 1303.2,300.3 1289.6,299.0C1276.4,297.7 1268.1,295.6 1258.5,291.0C1248.8,286.4 1242.3,280.3 1234.6,268.7C1228.3,259.1 1224.4,255.3 1219.5,254.4C1212.1,253.1 1205.5,256.2 1199.7,263.8C1193.8,271.6 1181.9,282.4 1174.3,286.9C1139.6,307.5 1084.2,311.4 1037.2,296.5C1031.1,294.6 1017.0,289.2 1005.8,284.5C969.1,269.3 966.6,269.3 934.2,284.4C905.4,297.8 888.7,303.1 868.7,304.9C835.9,308.0 799.3,297.9 768.4,277.3C751.2,265.9 741.9,255.4 731.9,236.1C725.3,223.4 720.6,218.0 713.2,214.3C705.7,210.6 693.8,210.4 687.4,213.7C679.1,218.1 679.0,218.3 659.3,262.0C645.8,292.0 643.4,295.7 635.2,298.5C631.5,299.7 625.3,300.0 603.5,300.0C572.8,300.0 569.8,299.5 563.7,293.2C559.8,289.2 560.3,290.3 522.5,206.0C510.5,179.3 499.7,155.9 498.4,154.0C492.8,145.1 485.4,140.9 475.4,140.8C467.2,140.8 461.0,143.7 457.0,149.4C455.4,151.9 449.7,166.1 443.6,183.1C399.5,307.1 391.1,330.7 385.3,347.0C379.5,363.1 378.1,366.0 374.6,369.6C368.8,375.5 365.4,376.2 343.0,375.8C324.7,375.5 324.1,375.4 321.6,373.1C317.1,368.8 317.3,366.1 323.8,348.0C330.8,328.3 331.4,325.8 329.9,319.1C328.5,312.2 323.8,306.3 317.1,302.8C312.4,300.3 310.7,300.0 302.3,300.0C292.5,300.0 289.7,299.2 286.8,295.6C285.2,293.7 285.0,289.2 285.0,241.0C285.0,212.1 284.5,183.3 284.0,177.0C282.4,157.5 278.5,146.6 270.1,137.7C261.3,128.4 250.5,124.6 232.9,124.7C201.6,124.9 179.0,142.1 172.0,171.1C170.1,179.0 170.0,182.9 170.0,235.3C170.0,296.6 170.1,295.3 164.0,298.5C161.4,299.9 156.4,300.0 129.4,299.8L97.8,299.5L94.9,296.2L92.0,293.0L92.0,187.9L92.0,82.8L95.4,79.4L98.8,76.0L129.9,76.0C166.0,76.0 162.7,75.0 169.5,87.8C173.7,95.8 176.4,98.5 182.0,100.0C188.5,101.7 193.9,99.9 206.8,91.6C230.6,76.2 254.8,69.2 280.0,70.4C303.3,71.4 320.2,77.5 333.0,89.6C348.1,103.9 354.7,121.7 356.5,153.0C356.9,160.5 357.8,166.6 358.7,168.3C360.9,172.7 365.6,175.0 372.5,175.0C379.9,175.0 383.9,172.8 387.4,166.8C388.7,164.4 402.0,128.4 416.9,86.6C433.6,39.8 444.9,9.5 446.4,7.5C447.8,5.7 450.9,3.3 453.3,2.1C457.3,0.2 459.3,0.0 477.7,0.0C496.3,0.0 497.9,0.1 500.3,2.0C501.7,3.1 503.4,5.5 504.0,7.4C505.0,10.5 504.5,12.4 499.0,27.6C491.8,47.7 491.2,50.8 493.4,58.4C496.2,68.1 506.5,76.0 516.1,76.0C517.6,76.0 520.0,76.4 521.5,77.0C525.1,78.4 533.4,86.3 537.0,91.9C538.8,94.8 547.9,118.8 559.5,151.4C570.2,181.5 579.5,207.1 580.1,208.3C588.3,224.3 615.2,225.4 625.3,210.1C626.7,208.0 634.9,186.5 643.5,162.4C668.8,91.4 669.6,89.2 672.4,85.5C673.9,83.6 677.2,80.8 679.8,79.3C684.4,76.6 684.9,76.5 702.0,76.2L719.5,75.9L735.5,81.5C756.8,89.0 763.7,91.0 768.3,91.0C770.7,91.0 776.0,89.2 782.8,86.1C827.3,65.8 879.8,64.9 919.6,83.9C932.0,89.8 938.8,94.4 951.0,104.9C962.7,115.1 969.7,117.7 978.9,115.0C983.0,113.8 985.6,111.6 992.6,102.9C1005.5,86.8 1025.9,76.9 1055.2,72.3C1063.7,71.0 1072.9,70.6 1092.0,70.6C1114.1,70.6 1119.6,70.9 1133.5,73.0C1147.7,75.2 1152.8,75.5 1179.1,75.5L1208.6,75.5L1213.6,72.5C1217.3,70.2 1219.2,68.1 1221.2,64.1L1224.0,58.6L1224.0,32.7L1224.0,6.8L1227.4,3.4L1230.8,-0.0L1262.9,-0.0L1295.0,0.0L1298.2,2.9L1301.5,5.8L1302.0,33.2C1302.3,48.2 1302.9,61.4 1303.4,62.5C1305.5,67.2 1309.6,71.4 1314.4,73.6L1319.5,76.0L1369.7,76.0L1420.0,76.0L1423.0,78.8C1425.3,80.9 1426.3,82.9 1427.1,87.5C1429.7,102.2 1433.0,107.3 1440.8,109.1C1446.5,110.4 1451.4,108.2 1460.0,100.5C1488.8,74.6 1529.9,64.2 1566.8,73.5C1578.2,76.4 1588.7,80.5 1602.9,87.4C1608.7,90.2 1613.7,92.0 1615.9,92.0C1620.9,92.0 1626.5,89.0 1634.3,82.0L1641.1,76.0L1671.0,76.0L1701.0,76.0L1704.2,78.9L1707.5,81.8L1707.8,179.2C1708.0,263.2 1707.8,278.0 1706.5,287.3C1702.4,315.6 1691.5,337.9 1672.6,356.6C1652.0,377.0 1627.3,388.7 1594.9,393.5C1582.0,395.3 1555.1,395.3 1539.7,393.5ZM6.4,299.0C5.2,298.6 3.3,296.9 2.1,295.4L0.0,292.7L0.0,188.3C0.0,74.9 -0.2,79.8 5.5,77.2C7.3,76.3 17.2,76.0 39.3,76.0C74.0,76.0 73.8,76.0 76.6,82.6C78.7,87.6 78.7,288.4 76.6,293.5C73.9,299.8 72.6,300.0 38.8,299.9C22.1,299.9 7.5,299.5 6.4,299.0ZM1727.4,298.1C1725.7,297.1 1723.8,294.9 1723.2,293.4C1722.3,291.2 1722.0,264.9 1722.2,186.2L1722.5,81.8L1725.8,78.9L1729.0,76.0L1761.1,76.0L1793.2,76.0L1796.6,79.4L1800.0,82.8L1800.0,187.9L1800.0,293.0L1797.1,296.2L1794.2,299.5L1762.3,299.8C1732.5,300.0 1730.3,299.9 1727.4,298.1ZM873.7,268.5C882.5,266.4 891.5,262.1 902.2,254.9C916.8,245.1 920.9,243.5 931.0,243.6C935.7,243.6 944.7,244.7 951.0,246.0C967.0,249.1 979.8,248.5 992.5,244.0C1004.7,239.6 1010.8,240.0 1021.2,245.9C1044.7,259.3 1068.4,266.1 1092.5,266.2C1105.6,266.3 1112.5,264.6 1120.2,259.5C1129.2,253.5 1132.7,241.1 1128.0,231.6C1125.4,226.2 1119.5,220.7 1112.5,217.4C1109.8,216.1 1090.0,210.5 1068.7,205.0C1044.9,198.9 1027.1,193.7 1022.7,191.8C1012.8,187.3 1003.2,187.3 987.6,191.8L976.7,195.0L898.5,195.0C846.4,195.0 818.4,195.4 814.5,196.1C786.6,201.2 778.8,229.8 799.6,250.6C808.6,259.5 825.6,267.5 841.0,270.0C848.3,271.2 866.0,270.4 873.7,268.5ZM1335.7,259.8C1342.0,258.3 1347.4,252.7 1349.4,245.9C1351.8,238.1 1351.8,138.4 1349.5,131.9C1346.0,122.0 1336.9,117.3 1323.4,118.3C1313.9,119.0 1308.9,121.6 1305.3,127.7L1302.5,132.5L1302.2,177.8C1301.9,227.6 1302.3,233.3 1307.6,245.1C1311.8,254.5 1319.9,260.5 1328.8,260.9C1330.1,261.0 1333.2,260.5 1335.7,259.8ZM1583.8,256.4C1607.3,251.7 1623.4,236.0 1630.2,211.1C1633.3,199.9 1633.3,173.0 1630.2,161.5C1621.8,130.3 1601.8,115.0 1569.5,115.0C1531.7,115.0 1507.3,137.7 1502.9,177.0C1500.9,194.4 1504.7,214.5 1512.5,227.5C1517.1,235.1 1525.9,244.2 1533.0,248.5C1546.8,256.9 1566.4,260.0 1583.8,256.4ZM1218.8,209.4C1223.8,205.9 1224.0,204.4 1224.0,170.6C1224.0,151.0 1223.6,137.1 1222.9,133.8C1221.3,126.4 1215.6,120.7 1208.2,119.1C1196.5,116.6 1187.1,118.7 1176.1,126.2C1165.6,133.4 1163.2,133.5 1150.3,127.2C1130.5,117.4 1112.2,112.7 1093.5,112.6C1082.1,112.6 1079.7,112.9 1074.5,114.9C1066.1,118.2 1060.4,124.1 1059.5,130.4C1058.0,140.1 1062.8,147.9 1073.4,152.9C1077.0,154.6 1095.8,160.0 1119.0,166.0C1140.7,171.6 1162.0,177.5 1166.4,179.1C1181.6,184.6 1192.4,192.1 1200.2,202.5C1202.9,206.1 1205.8,209.4 1206.8,209.9C1209.4,211.5 1216.3,211.2 1218.8,209.4ZM895.5,166.2C905.4,161.6 910.0,155.1 910.0,145.7C910.0,131.2 895.1,117.6 871.5,110.4C841.6,101.3 801.0,114.4 793.0,135.7C790.3,142.8 790.8,148.0 794.7,155.3C797.6,160.5 803.4,165.5 809.3,167.7C811.6,168.6 823.1,168.8 851.5,168.7C889.9,168.5 890.6,168.5 895.5,166.2ZM5.1,37.6C0.9,35.3 0.1,32.3 0.0,19.8C0.0,12.8 0.5,7.0 1.2,5.5C3.6,0.2 5.2,0.0 39.4,0.0L71.0,0.0L74.2,2.9C77.4,5.8 77.4,5.9 77.8,16.5C78.3,28.8 77.2,33.9 73.3,36.9C70.8,38.9 69.5,39.0 39.1,39.0C14.8,38.9 6.9,38.6 5.1,37.6ZM1356.2,37.4C1352.1,34.5 1351.0,30.8 1351.0,19.5C1351.0,8.2 1352.1,4.5 1356.2,1.6C1359.4,-0.7 1419.6,-0.8 1423.9,1.4C1428.1,3.6 1429.0,6.9 1429.0,19.5C1429.0,39.7 1430.4,39.0 1389.8,39.0C1363.0,39.0 1358.1,38.8 1356.2,37.4ZM1725.8,36.1L1722.5,33.2L1722.5,19.5L1722.5,5.8L1725.8,2.9L1729.0,0.0L1760.6,0.0C1794.8,0.0 1796.4,0.2 1798.8,5.5C1799.5,7.0 1800.0,12.9 1800.0,20.1L1800.0,32.2L1796.6,35.6L1793.2,39.0L1761.1,39.0L1729.0,39.0L1725.8,36.1Z"/></svg></a>
+  <nav><a href="#progetto">Progetto</a></nav>
+</header>
+
+<section id="home">
+  <div class="campo" id="campoHome"></div>
+  <div class="titolo">
+    <p>[Payoff con «traccia» — testo da definire]<br><span class="autrice">Un progetto di Clara Corti</span></p>
+    <h1><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 395" role="img" aria-label="in/vestigi"><path fill="currentColor" fill-rule="evenodd" d="M1539.7,393.5C1491.2,387.6 1457.1,369.0 1457.0,348.3C1457.0,338.8 1465.5,334.6 1485.0,334.6C1498.7,334.6 1501.3,335.4 1519.4,346.4C1539.2,358.4 1549.1,361.4 1568.0,361.4C1581.7,361.4 1589.0,359.7 1601.0,353.8C1620.6,344.2 1632.9,324.1 1633.0,301.5C1633.0,286.8 1620.9,275.0 1605.8,275.0C1602.8,275.0 1595.4,276.8 1585.7,279.9C1563.3,287.2 1557.0,288.3 1539.5,288.3C1509.9,288.4 1486.6,281.2 1465.7,265.8C1457.7,259.9 1451.3,257.6 1445.0,258.5C1434.6,260.0 1429.8,264.9 1423.3,280.2C1418.8,290.9 1413.5,297.5 1408.2,299.0C1403.4,300.3 1303.2,300.3 1289.6,299.0C1276.4,297.7 1268.1,295.6 1258.5,291.0C1248.8,286.4 1242.3,280.3 1234.6,268.7C1228.3,259.1 1224.4,255.3 1219.5,254.4C1212.1,253.1 1205.5,256.2 1199.7,263.8C1193.8,271.6 1181.9,282.4 1174.3,286.9C1139.6,307.5 1084.2,311.4 1037.2,296.5C1031.1,294.6 1017.0,289.2 1005.8,284.5C969.1,269.3 966.6,269.3 934.2,284.4C905.4,297.8 888.7,303.1 868.7,304.9C835.9,308.0 799.3,297.9 768.4,277.3C751.2,265.9 741.9,255.4 731.9,236.1C725.3,223.4 720.6,218.0 713.2,214.3C705.7,210.6 693.8,210.4 687.4,213.7C679.1,218.1 679.0,218.3 659.3,262.0C645.8,292.0 643.4,295.7 635.2,298.5C631.5,299.7 625.3,300.0 603.5,300.0C572.8,300.0 569.8,299.5 563.7,293.2C559.8,289.2 560.3,290.3 522.5,206.0C510.5,179.3 499.7,155.9 498.4,154.0C492.8,145.1 485.4,140.9 475.4,140.8C467.2,140.8 461.0,143.7 457.0,149.4C455.4,151.9 449.7,166.1 443.6,183.1C399.5,307.1 391.1,330.7 385.3,347.0C379.5,363.1 378.1,366.0 374.6,369.6C368.8,375.5 365.4,376.2 343.0,375.8C324.7,375.5 324.1,375.4 321.6,373.1C317.1,368.8 317.3,366.1 323.8,348.0C330.8,328.3 331.4,325.8 329.9,319.1C328.5,312.2 323.8,306.3 317.1,302.8C312.4,300.3 310.7,300.0 302.3,300.0C292.5,300.0 289.7,299.2 286.8,295.6C285.2,293.7 285.0,289.2 285.0,241.0C285.0,212.1 284.5,183.3 284.0,177.0C282.4,157.5 278.5,146.6 270.1,137.7C261.3,128.4 250.5,124.6 232.9,124.7C201.6,124.9 179.0,142.1 172.0,171.1C170.1,179.0 170.0,182.9 170.0,235.3C170.0,296.6 170.1,295.3 164.0,298.5C161.4,299.9 156.4,300.0 129.4,299.8L97.8,299.5L94.9,296.2L92.0,293.0L92.0,187.9L92.0,82.8L95.4,79.4L98.8,76.0L129.9,76.0C166.0,76.0 162.7,75.0 169.5,87.8C173.7,95.8 176.4,98.5 182.0,100.0C188.5,101.7 193.9,99.9 206.8,91.6C230.6,76.2 254.8,69.2 280.0,70.4C303.3,71.4 320.2,77.5 333.0,89.6C348.1,103.9 354.7,121.7 356.5,153.0C356.9,160.5 357.8,166.6 358.7,168.3C360.9,172.7 365.6,175.0 372.5,175.0C379.9,175.0 383.9,172.8 387.4,166.8C388.7,164.4 402.0,128.4 416.9,86.6C433.6,39.8 444.9,9.5 446.4,7.5C447.8,5.7 450.9,3.3 453.3,2.1C457.3,0.2 459.3,0.0 477.7,0.0C496.3,0.0 497.9,0.1 500.3,2.0C501.7,3.1 503.4,5.5 504.0,7.4C505.0,10.5 504.5,12.4 499.0,27.6C491.8,47.7 491.2,50.8 493.4,58.4C496.2,68.1 506.5,76.0 516.1,76.0C517.6,76.0 520.0,76.4 521.5,77.0C525.1,78.4 533.4,86.3 537.0,91.9C538.8,94.8 547.9,118.8 559.5,151.4C570.2,181.5 579.5,207.1 580.1,208.3C588.3,224.3 615.2,225.4 625.3,210.1C626.7,208.0 634.9,186.5 643.5,162.4C668.8,91.4 669.6,89.2 672.4,85.5C673.9,83.6 677.2,80.8 679.8,79.3C684.4,76.6 684.9,76.5 702.0,76.2L719.5,75.9L735.5,81.5C756.8,89.0 763.7,91.0 768.3,91.0C770.7,91.0 776.0,89.2 782.8,86.1C827.3,65.8 879.8,64.9 919.6,83.9C932.0,89.8 938.8,94.4 951.0,104.9C962.7,115.1 969.7,117.7 978.9,115.0C983.0,113.8 985.6,111.6 992.6,102.9C1005.5,86.8 1025.9,76.9 1055.2,72.3C1063.7,71.0 1072.9,70.6 1092.0,70.6C1114.1,70.6 1119.6,70.9 1133.5,73.0C1147.7,75.2 1152.8,75.5 1179.1,75.5L1208.6,75.5L1213.6,72.5C1217.3,70.2 1219.2,68.1 1221.2,64.1L1224.0,58.6L1224.0,32.7L1224.0,6.8L1227.4,3.4L1230.8,-0.0L1262.9,-0.0L1295.0,0.0L1298.2,2.9L1301.5,5.8L1302.0,33.2C1302.3,48.2 1302.9,61.4 1303.4,62.5C1305.5,67.2 1309.6,71.4 1314.4,73.6L1319.5,76.0L1369.7,76.0L1420.0,76.0L1423.0,78.8C1425.3,80.9 1426.3,82.9 1427.1,87.5C1429.7,102.2 1433.0,107.3 1440.8,109.1C1446.5,110.4 1451.4,108.2 1460.0,100.5C1488.8,74.6 1529.9,64.2 1566.8,73.5C1578.2,76.4 1588.7,80.5 1602.9,87.4C1608.7,90.2 1613.7,92.0 1615.9,92.0C1620.9,92.0 1626.5,89.0 1634.3,82.0L1641.1,76.0L1671.0,76.0L1701.0,76.0L1704.2,78.9L1707.5,81.8L1707.8,179.2C1708.0,263.2 1707.8,278.0 1706.5,287.3C1702.4,315.6 1691.5,337.9 1672.6,356.6C1652.0,377.0 1627.3,388.7 1594.9,393.5C1582.0,395.3 1555.1,395.3 1539.7,393.5ZM6.4,299.0C5.2,298.6 3.3,296.9 2.1,295.4L0.0,292.7L0.0,188.3C0.0,74.9 -0.2,79.8 5.5,77.2C7.3,76.3 17.2,76.0 39.3,76.0C74.0,76.0 73.8,76.0 76.6,82.6C78.7,87.6 78.7,288.4 76.6,293.5C73.9,299.8 72.6,300.0 38.8,299.9C22.1,299.9 7.5,299.5 6.4,299.0ZM1727.4,298.1C1725.7,297.1 1723.8,294.9 1723.2,293.4C1722.3,291.2 1722.0,264.9 1722.2,186.2L1722.5,81.8L1725.8,78.9L1729.0,76.0L1761.1,76.0L1793.2,76.0L1796.6,79.4L1800.0,82.8L1800.0,187.9L1800.0,293.0L1797.1,296.2L1794.2,299.5L1762.3,299.8C1732.5,300.0 1730.3,299.9 1727.4,298.1ZM873.7,268.5C882.5,266.4 891.5,262.1 902.2,254.9C916.8,245.1 920.9,243.5 931.0,243.6C935.7,243.6 944.7,244.7 951.0,246.0C967.0,249.1 979.8,248.5 992.5,244.0C1004.7,239.6 1010.8,240.0 1021.2,245.9C1044.7,259.3 1068.4,266.1 1092.5,266.2C1105.6,266.3 1112.5,264.6 1120.2,259.5C1129.2,253.5 1132.7,241.1 1128.0,231.6C1125.4,226.2 1119.5,220.7 1112.5,217.4C1109.8,216.1 1090.0,210.5 1068.7,205.0C1044.9,198.9 1027.1,193.7 1022.7,191.8C1012.8,187.3 1003.2,187.3 987.6,191.8L976.7,195.0L898.5,195.0C846.4,195.0 818.4,195.4 814.5,196.1C786.6,201.2 778.8,229.8 799.6,250.6C808.6,259.5 825.6,267.5 841.0,270.0C848.3,271.2 866.0,270.4 873.7,268.5ZM1335.7,259.8C1342.0,258.3 1347.4,252.7 1349.4,245.9C1351.8,238.1 1351.8,138.4 1349.5,131.9C1346.0,122.0 1336.9,117.3 1323.4,118.3C1313.9,119.0 1308.9,121.6 1305.3,127.7L1302.5,132.5L1302.2,177.8C1301.9,227.6 1302.3,233.3 1307.6,245.1C1311.8,254.5 1319.9,260.5 1328.8,260.9C1330.1,261.0 1333.2,260.5 1335.7,259.8ZM1583.8,256.4C1607.3,251.7 1623.4,236.0 1630.2,211.1C1633.3,199.9 1633.3,173.0 1630.2,161.5C1621.8,130.3 1601.8,115.0 1569.5,115.0C1531.7,115.0 1507.3,137.7 1502.9,177.0C1500.9,194.4 1504.7,214.5 1512.5,227.5C1517.1,235.1 1525.9,244.2 1533.0,248.5C1546.8,256.9 1566.4,260.0 1583.8,256.4ZM1218.8,209.4C1223.8,205.9 1224.0,204.4 1224.0,170.6C1224.0,151.0 1223.6,137.1 1222.9,133.8C1221.3,126.4 1215.6,120.7 1208.2,119.1C1196.5,116.6 1187.1,118.7 1176.1,126.2C1165.6,133.4 1163.2,133.5 1150.3,127.2C1130.5,117.4 1112.2,112.7 1093.5,112.6C1082.1,112.6 1079.7,112.9 1074.5,114.9C1066.1,118.2 1060.4,124.1 1059.5,130.4C1058.0,140.1 1062.8,147.9 1073.4,152.9C1077.0,154.6 1095.8,160.0 1119.0,166.0C1140.7,171.6 1162.0,177.5 1166.4,179.1C1181.6,184.6 1192.4,192.1 1200.2,202.5C1202.9,206.1 1205.8,209.4 1206.8,209.9C1209.4,211.5 1216.3,211.2 1218.8,209.4ZM895.5,166.2C905.4,161.6 910.0,155.1 910.0,145.7C910.0,131.2 895.1,117.6 871.5,110.4C841.6,101.3 801.0,114.4 793.0,135.7C790.3,142.8 790.8,148.0 794.7,155.3C797.6,160.5 803.4,165.5 809.3,167.7C811.6,168.6 823.1,168.8 851.5,168.7C889.9,168.5 890.6,168.5 895.5,166.2ZM5.1,37.6C0.9,35.3 0.1,32.3 0.0,19.8C0.0,12.8 0.5,7.0 1.2,5.5C3.6,0.2 5.2,0.0 39.4,0.0L71.0,0.0L74.2,2.9C77.4,5.8 77.4,5.9 77.8,16.5C78.3,28.8 77.2,33.9 73.3,36.9C70.8,38.9 69.5,39.0 39.1,39.0C14.8,38.9 6.9,38.6 5.1,37.6ZM1356.2,37.4C1352.1,34.5 1351.0,30.8 1351.0,19.5C1351.0,8.2 1352.1,4.5 1356.2,1.6C1359.4,-0.7 1419.6,-0.8 1423.9,1.4C1428.1,3.6 1429.0,6.9 1429.0,19.5C1429.0,39.7 1430.4,39.0 1389.8,39.0C1363.0,39.0 1358.1,38.8 1356.2,37.4ZM1725.8,36.1L1722.5,33.2L1722.5,19.5L1722.5,5.8L1725.8,2.9L1729.0,0.0L1760.6,0.0C1794.8,0.0 1796.4,0.2 1798.8,5.5C1799.5,7.0 1800.0,12.9 1800.0,20.1L1800.0,32.2L1796.6,35.6L1793.2,39.0L1761.1,39.0L1729.0,39.0L1725.8,36.1Z"/></svg></h1>
+  </div>
+  
+</section>
+
+<section id="opere">
+  <h2 class="intro">Opere</h2>
+  <div class="griglia" id="griglia"></div>
+</section>
+
+<section id="progetto">
+  <h2>Il<br>progetto</h2>
+  <p class="testo-progetto">[Testo breve del progetto — da scrivere.]</p>
+  <ul class="numeri">
+    <li><b>03</b><span>opere</span></li>
+    <li><b>01</b><span>luogo, il Linzone</span></li>
+    <li><b>2026</b><span>anno</span></li>
+  </ul>
+</section>
+
+<footer><span class="marchio"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 395" role="img" aria-label="in/vestigi"><path fill="currentColor" fill-rule="evenodd" d="M1539.7,393.5C1491.2,387.6 1457.1,369.0 1457.0,348.3C1457.0,338.8 1465.5,334.6 1485.0,334.6C1498.7,334.6 1501.3,335.4 1519.4,346.4C1539.2,358.4 1549.1,361.4 1568.0,361.4C1581.7,361.4 1589.0,359.7 1601.0,353.8C1620.6,344.2 1632.9,324.1 1633.0,301.5C1633.0,286.8 1620.9,275.0 1605.8,275.0C1602.8,275.0 1595.4,276.8 1585.7,279.9C1563.3,287.2 1557.0,288.3 1539.5,288.3C1509.9,288.4 1486.6,281.2 1465.7,265.8C1457.7,259.9 1451.3,257.6 1445.0,258.5C1434.6,260.0 1429.8,264.9 1423.3,280.2C1418.8,290.9 1413.5,297.5 1408.2,299.0C1403.4,300.3 1303.2,300.3 1289.6,299.0C1276.4,297.7 1268.1,295.6 1258.5,291.0C1248.8,286.4 1242.3,280.3 1234.6,268.7C1228.3,259.1 1224.4,255.3 1219.5,254.4C1212.1,253.1 1205.5,256.2 1199.7,263.8C1193.8,271.6 1181.9,282.4 1174.3,286.9C1139.6,307.5 1084.2,311.4 1037.2,296.5C1031.1,294.6 1017.0,289.2 1005.8,284.5C969.1,269.3 966.6,269.3 934.2,284.4C905.4,297.8 888.7,303.1 868.7,304.9C835.9,308.0 799.3,297.9 768.4,277.3C751.2,265.9 741.9,255.4 731.9,236.1C725.3,223.4 720.6,218.0 713.2,214.3C705.7,210.6 693.8,210.4 687.4,213.7C679.1,218.1 679.0,218.3 659.3,262.0C645.8,292.0 643.4,295.7 635.2,298.5C631.5,299.7 625.3,300.0 603.5,300.0C572.8,300.0 569.8,299.5 563.7,293.2C559.8,289.2 560.3,290.3 522.5,206.0C510.5,179.3 499.7,155.9 498.4,154.0C492.8,145.1 485.4,140.9 475.4,140.8C467.2,140.8 461.0,143.7 457.0,149.4C455.4,151.9 449.7,166.1 443.6,183.1C399.5,307.1 391.1,330.7 385.3,347.0C379.5,363.1 378.1,366.0 374.6,369.6C368.8,375.5 365.4,376.2 343.0,375.8C324.7,375.5 324.1,375.4 321.6,373.1C317.1,368.8 317.3,366.1 323.8,348.0C330.8,328.3 331.4,325.8 329.9,319.1C328.5,312.2 323.8,306.3 317.1,302.8C312.4,300.3 310.7,300.0 302.3,300.0C292.5,300.0 289.7,299.2 286.8,295.6C285.2,293.7 285.0,289.2 285.0,241.0C285.0,212.1 284.5,183.3 284.0,177.0C282.4,157.5 278.5,146.6 270.1,137.7C261.3,128.4 250.5,124.6 232.9,124.7C201.6,124.9 179.0,142.1 172.0,171.1C170.1,179.0 170.0,182.9 170.0,235.3C170.0,296.6 170.1,295.3 164.0,298.5C161.4,299.9 156.4,300.0 129.4,299.8L97.8,299.5L94.9,296.2L92.0,293.0L92.0,187.9L92.0,82.8L95.4,79.4L98.8,76.0L129.9,76.0C166.0,76.0 162.7,75.0 169.5,87.8C173.7,95.8 176.4,98.5 182.0,100.0C188.5,101.7 193.9,99.9 206.8,91.6C230.6,76.2 254.8,69.2 280.0,70.4C303.3,71.4 320.2,77.5 333.0,89.6C348.1,103.9 354.7,121.7 356.5,153.0C356.9,160.5 357.8,166.6 358.7,168.3C360.9,172.7 365.6,175.0 372.5,175.0C379.9,175.0 383.9,172.8 387.4,166.8C388.7,164.4 402.0,128.4 416.9,86.6C433.6,39.8 444.9,9.5 446.4,7.5C447.8,5.7 450.9,3.3 453.3,2.1C457.3,0.2 459.3,0.0 477.7,0.0C496.3,0.0 497.9,0.1 500.3,2.0C501.7,3.1 503.4,5.5 504.0,7.4C505.0,10.5 504.5,12.4 499.0,27.6C491.8,47.7 491.2,50.8 493.4,58.4C496.2,68.1 506.5,76.0 516.1,76.0C517.6,76.0 520.0,76.4 521.5,77.0C525.1,78.4 533.4,86.3 537.0,91.9C538.8,94.8 547.9,118.8 559.5,151.4C570.2,181.5 579.5,207.1 580.1,208.3C588.3,224.3 615.2,225.4 625.3,210.1C626.7,208.0 634.9,186.5 643.5,162.4C668.8,91.4 669.6,89.2 672.4,85.5C673.9,83.6 677.2,80.8 679.8,79.3C684.4,76.6 684.9,76.5 702.0,76.2L719.5,75.9L735.5,81.5C756.8,89.0 763.7,91.0 768.3,91.0C770.7,91.0 776.0,89.2 782.8,86.1C827.3,65.8 879.8,64.9 919.6,83.9C932.0,89.8 938.8,94.4 951.0,104.9C962.7,115.1 969.7,117.7 978.9,115.0C983.0,113.8 985.6,111.6 992.6,102.9C1005.5,86.8 1025.9,76.9 1055.2,72.3C1063.7,71.0 1072.9,70.6 1092.0,70.6C1114.1,70.6 1119.6,70.9 1133.5,73.0C1147.7,75.2 1152.8,75.5 1179.1,75.5L1208.6,75.5L1213.6,72.5C1217.3,70.2 1219.2,68.1 1221.2,64.1L1224.0,58.6L1224.0,32.7L1224.0,6.8L1227.4,3.4L1230.8,-0.0L1262.9,-0.0L1295.0,0.0L1298.2,2.9L1301.5,5.8L1302.0,33.2C1302.3,48.2 1302.9,61.4 1303.4,62.5C1305.5,67.2 1309.6,71.4 1314.4,73.6L1319.5,76.0L1369.7,76.0L1420.0,76.0L1423.0,78.8C1425.3,80.9 1426.3,82.9 1427.1,87.5C1429.7,102.2 1433.0,107.3 1440.8,109.1C1446.5,110.4 1451.4,108.2 1460.0,100.5C1488.8,74.6 1529.9,64.2 1566.8,73.5C1578.2,76.4 1588.7,80.5 1602.9,87.4C1608.7,90.2 1613.7,92.0 1615.9,92.0C1620.9,92.0 1626.5,89.0 1634.3,82.0L1641.1,76.0L1671.0,76.0L1701.0,76.0L1704.2,78.9L1707.5,81.8L1707.8,179.2C1708.0,263.2 1707.8,278.0 1706.5,287.3C1702.4,315.6 1691.5,337.9 1672.6,356.6C1652.0,377.0 1627.3,388.7 1594.9,393.5C1582.0,395.3 1555.1,395.3 1539.7,393.5ZM6.4,299.0C5.2,298.6 3.3,296.9 2.1,295.4L0.0,292.7L0.0,188.3C0.0,74.9 -0.2,79.8 5.5,77.2C7.3,76.3 17.2,76.0 39.3,76.0C74.0,76.0 73.8,76.0 76.6,82.6C78.7,87.6 78.7,288.4 76.6,293.5C73.9,299.8 72.6,300.0 38.8,299.9C22.1,299.9 7.5,299.5 6.4,299.0ZM1727.4,298.1C1725.7,297.1 1723.8,294.9 1723.2,293.4C1722.3,291.2 1722.0,264.9 1722.2,186.2L1722.5,81.8L1725.8,78.9L1729.0,76.0L1761.1,76.0L1793.2,76.0L1796.6,79.4L1800.0,82.8L1800.0,187.9L1800.0,293.0L1797.1,296.2L1794.2,299.5L1762.3,299.8C1732.5,300.0 1730.3,299.9 1727.4,298.1ZM873.7,268.5C882.5,266.4 891.5,262.1 902.2,254.9C916.8,245.1 920.9,243.5 931.0,243.6C935.7,243.6 944.7,244.7 951.0,246.0C967.0,249.1 979.8,248.5 992.5,244.0C1004.7,239.6 1010.8,240.0 1021.2,245.9C1044.7,259.3 1068.4,266.1 1092.5,266.2C1105.6,266.3 1112.5,264.6 1120.2,259.5C1129.2,253.5 1132.7,241.1 1128.0,231.6C1125.4,226.2 1119.5,220.7 1112.5,217.4C1109.8,216.1 1090.0,210.5 1068.7,205.0C1044.9,198.9 1027.1,193.7 1022.7,191.8C1012.8,187.3 1003.2,187.3 987.6,191.8L976.7,195.0L898.5,195.0C846.4,195.0 818.4,195.4 814.5,196.1C786.6,201.2 778.8,229.8 799.6,250.6C808.6,259.5 825.6,267.5 841.0,270.0C848.3,271.2 866.0,270.4 873.7,268.5ZM1335.7,259.8C1342.0,258.3 1347.4,252.7 1349.4,245.9C1351.8,238.1 1351.8,138.4 1349.5,131.9C1346.0,122.0 1336.9,117.3 1323.4,118.3C1313.9,119.0 1308.9,121.6 1305.3,127.7L1302.5,132.5L1302.2,177.8C1301.9,227.6 1302.3,233.3 1307.6,245.1C1311.8,254.5 1319.9,260.5 1328.8,260.9C1330.1,261.0 1333.2,260.5 1335.7,259.8ZM1583.8,256.4C1607.3,251.7 1623.4,236.0 1630.2,211.1C1633.3,199.9 1633.3,173.0 1630.2,161.5C1621.8,130.3 1601.8,115.0 1569.5,115.0C1531.7,115.0 1507.3,137.7 1502.9,177.0C1500.9,194.4 1504.7,214.5 1512.5,227.5C1517.1,235.1 1525.9,244.2 1533.0,248.5C1546.8,256.9 1566.4,260.0 1583.8,256.4ZM1218.8,209.4C1223.8,205.9 1224.0,204.4 1224.0,170.6C1224.0,151.0 1223.6,137.1 1222.9,133.8C1221.3,126.4 1215.6,120.7 1208.2,119.1C1196.5,116.6 1187.1,118.7 1176.1,126.2C1165.6,133.4 1163.2,133.5 1150.3,127.2C1130.5,117.4 1112.2,112.7 1093.5,112.6C1082.1,112.6 1079.7,112.9 1074.5,114.9C1066.1,118.2 1060.4,124.1 1059.5,130.4C1058.0,140.1 1062.8,147.9 1073.4,152.9C1077.0,154.6 1095.8,160.0 1119.0,166.0C1140.7,171.6 1162.0,177.5 1166.4,179.1C1181.6,184.6 1192.4,192.1 1200.2,202.5C1202.9,206.1 1205.8,209.4 1206.8,209.9C1209.4,211.5 1216.3,211.2 1218.8,209.4ZM895.5,166.2C905.4,161.6 910.0,155.1 910.0,145.7C910.0,131.2 895.1,117.6 871.5,110.4C841.6,101.3 801.0,114.4 793.0,135.7C790.3,142.8 790.8,148.0 794.7,155.3C797.6,160.5 803.4,165.5 809.3,167.7C811.6,168.6 823.1,168.8 851.5,168.7C889.9,168.5 890.6,168.5 895.5,166.2ZM5.1,37.6C0.9,35.3 0.1,32.3 0.0,19.8C0.0,12.8 0.5,7.0 1.2,5.5C3.6,0.2 5.2,0.0 39.4,0.0L71.0,0.0L74.2,2.9C77.4,5.8 77.4,5.9 77.8,16.5C78.3,28.8 77.2,33.9 73.3,36.9C70.8,38.9 69.5,39.0 39.1,39.0C14.8,38.9 6.9,38.6 5.1,37.6ZM1356.2,37.4C1352.1,34.5 1351.0,30.8 1351.0,19.5C1351.0,8.2 1352.1,4.5 1356.2,1.6C1359.4,-0.7 1419.6,-0.8 1423.9,1.4C1428.1,3.6 1429.0,6.9 1429.0,19.5C1429.0,39.7 1430.4,39.0 1389.8,39.0C1363.0,39.0 1358.1,38.8 1356.2,37.4ZM1725.8,36.1L1722.5,33.2L1722.5,19.5L1722.5,5.8L1725.8,2.9L1729.0,0.0L1760.6,0.0C1794.8,0.0 1796.4,0.2 1798.8,5.5C1799.5,7.0 1800.0,12.9 1800.0,20.1L1800.0,32.2L1796.6,35.6L1793.2,39.0L1761.1,39.0L1729.0,39.0L1725.8,36.1Z"/></svg></span><span>Un progetto di Clara Corti — LABA Brescia</span></footer>
+
+<div id="pannello" role="dialog" aria-modal="true">
+  <div class="foto"><img alt=""></div>
+  <div class="testo">
+    <h2></h2>
+    <div class="dati"></div>
+    <div class="descr"></div>
+  </div>
+  <button type="button">Chiudi ✕</button>
+</div>
+
+<script>
+/* ============ dati: nel sito sostituisci con i percorsi delle foto ============ */
+var OPERE = [
+  {
+    "titolo": "Croce",
+    "luogo": "Linzone",
+    "data": "[data]",
+    "descrizione": "[Descrizione dell'opera — da scrivere]",
+    "src": "img/croce.jpg"
+  },
+  {
+    "titolo": "Sentiero nella nebbia",
+    "luogo": "Linzone",
+    "data": "[data]",
+    "descrizione": "[Descrizione dell'opera — da scrivere]",
+    "src": "img/sentiero.jpg"
+  },
+  {
+    "titolo": "Riflesso",
+    "luogo": "Linzone",
+    "data": "[data]",
+    "descrizione": "[Descrizione dell'opera — da scrivere]",
+    "src": "img/riflesso.jpg"
+  }
+];
+
+/* ============ motore ASCII ============ */
+/* Come in TRACE: caratteri tutti uguali di peso (soprattutto numeri, poche lettere, niente simboli),
+   l'immagine si legge solo dalle gradazioni di grigio. Fondo quasi nero con un campo di caratteri appena visibili. */
+var NUMERI = "0123456789", LETTERE = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+function carattere() { return Math.random() < 0.7 ? NUMERI[(Math.random() * 10) | 0] : LETTERE[(Math.random() * LETTERE.length) | 0]; }
+var FONT = "'DejaVu Sans Mono', Menlo, Consolas, monospace";
+var NERO = [0, 0, 0];             // fondo nero pieno, come nella reference
+
+function caricaImmagine(src) {
+  return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.src = src; });
+}
+
+function TelaAscii(contenitore, img, opz) {
+  opz = Object.assign({ corpo: 11, fondo: true, cambio: 0.012, area: null, max: 205 }, opz || {});
+  var canvas = document.createElement("canvas"); contenitore.appendChild(canvas);
+  var ctx = canvas.getContext("2d");
+  var dpr = Math.min(devicePixelRatio || 1, 2), cw, ch, cols, rows, toni, lettere, mostrati, visibile = true, raf = 0, ultimoT = 0;
+
+  function prepara() {
+    var W = contenitore.clientWidth, H = contenitore.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    var px = opz.corpo * dpr; ctx.font = "600 " + px + "px " + FONT;
+    cw = Math.round(ctx.measureText("0").width * 1.6);   // spaziatura larga: i caratteri non si toccano mai
+    ch = Math.round(px * 1.6);
+    cols = Math.floor(canvas.width / cw); rows = Math.floor(canvas.height / ch);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+
+    // area dell'immagine nella griglia (di base tutta la tela)
+    var A = opz.area ? opz.area(cols, rows) : { x: 0, y: 0, w: cols, h: rows };
+    var c = document.createElement("canvas"); c.width = A.w; c.height = A.h;
+    var x = c.getContext("2d", { willReadFrequently: true });
+    var asp = (A.w * cw) / (A.h * ch), iw = img.naturalWidth, ih = img.naturalHeight, sx = 0, sy = 0, sw = iw, sh = ih;
+    if (iw / ih > asp) { sw = ih * asp; sx = (iw - sw) / 2; } else { sh = iw / asp; sy = (ih - sh) / 2; }
+    x.imageSmoothingQuality = "high"; x.drawImage(img, sx, sy, sw, sh, 0, 0, A.w, A.h);
+    var d = x.getImageData(0, 0, A.w, A.h).data, t = new Float32Array(A.w * A.h);
+    for (var i = 0; i < t.length; i++) t[i] = (d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11) / 255;
+    var o = Array.from(t).sort(function (a, b) { return a - b; }), lo = o[(o.length * .01) | 0], hi = o[(o.length * .99) | 0];
+
+    toni = new Float32Array(cols * rows); lettere = []; mostrati = new Int32Array(cols * rows).fill(-1);
+    for (var r = 0; r < rows; r++) for (var q = 0; q < cols; q++) {
+      var k = r * cols + q, v = 0, ax = q - A.x, ay = r - A.y;
+      if (ax >= 0 && ay >= 0 && ax < A.w && ay < A.h) {
+        var tt = Math.min(1, Math.max(0, (t[ay * A.w + ax] - lo) / (hi - lo || 1)));
+        v = Math.pow(1 - tt, 1.3);                        // il buio della foto diventa luce
+        if (opz.area) {                                    // bordi sfumati nel campo
+          var ex = Math.min(ax, A.w - 1 - ax) / (A.w * .18), ey = Math.min(ay, A.h - 1 - ay) / (A.h * .18);
+          v *= Math.min(1, ex, ey);
+        }
+      }
+      toni[k] = v; lettere.push(carattere());
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function colore(v) {
+    // gradazioni: dal campo di fondo appena visibile (+9 sul nero) fino a un grigio chiaro, mai bianco pieno
+    if (v < 0.12) return opz.fondo ? 22 + ((v / .12) * 10 | 0) : -1;
+    return (40 + (opz.max - 40) * Math.pow((v - .12) / .88, 1.25)) | 0;
+  }
+
+  function fotogramma(t) {
+    raf = 0; if (!visibile) return;
+    if (t - ultimoT > 80) {          // 12 volte al secondo: il cambio è lento
+      ultimoT = t;
+      for (var i = 0; i < toni.length; i++) {
+        var g = colore(toni[i]);
+        if (g > 120 && Math.random() < opz.cambio) lettere[i] = carattere();   // cambiano solo i più chiari
+        var chiave = g * 64 + lettere[i].charCodeAt(0) - 47;
+        if (chiave === mostrati[i]) continue;
+        mostrati[i] = chiave;
+        var x = (i % cols) * cw, y = ((i / cols) | 0) * ch;
+        ctx.clearRect(x, y, cw, ch);
+        if (g > 0) { ctx.fillStyle = "rgb(" + NERO + ")"; ctx.fillRect(x, y, cw, ch); ctx.fillStyle = "rgb(" + g + "," + g + "," + g + ")"; ctx.fillText(lettere[i], x + cw / 2, y + ch / 2); }
+      }
+    }
+    avvia();
+  }
+  function avvia() { if (!raf && visibile) raf = requestAnimationFrame(fotogramma); }
+
+  new IntersectionObserver(function (e) { visibile = e[0].isIntersecting; if (visibile) avvia(); }).observe(contenitore);
+  var att; new ResizeObserver(function () { clearTimeout(att); att = setTimeout(function () { prepara(); avvia(); }, 150); }).observe(contenitore);
+  prepara(); avvia();
+}
+
+/* ============ pagina ============ */
+var fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+gsap.registerPlugin(ScrollTrigger);
+
+// scroll morbido
+if (!fermo) {
+  var lenis = new Lenis({ duration: 1.5, easing: function (t) { return 1 - Math.pow(1 - t, 4); }, smoothWheel: true, wheelMultiplier: 0.85, touchMultiplier: 1.2 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); lenis.scrollTo(a.getAttribute("href"), { duration: 1.6 }); });
+  });
+}
+
+Promise.all(OPERE.map(function (o) { return caricaImmagine(o.src); })).then(function (imgs) {
+  // home: immagine fissa
+  new TelaAscii(document.getElementById("campoHome"), imgs[0], { corpo: 7.5, fondo: false, area: function (c, r) {
+    var w = Math.round(c * .66), h = Math.round(r * .98); return { x: Math.round(c * .26), y: Math.round(r * .0), w: w, h: h }; } });
+
+  // opere
+  var griglia = document.getElementById("griglia");
+  OPERE.forEach(function (o, i) {
+    var el = document.createElement("article"); el.className = "opera";
+    var num = String(i + 1).padStart(2, "0");
+    var scheda = '<div class="scheda"><div class="dentro"><div><span>Opera</span><span>' + num + '</span></div><div><span>Luogo</span><span>' + o.luogo + '</span></div><div><span>Data</span><span>' + o.data + '</span></div></div></div>';
+    el.innerHTML = '<div class="tela"><img src="' + o.src + '" alt="' + o.titolo + '">' + scheda + '<div class="lente" aria-hidden="true"><img class="zoom" src="' + o.src + '" alt=""><div class="barra"><span>' + num + '</span><span>[2X]</span></div><div class="sotto">OSSERVA</div></div></div><h3>' + o.titolo + '</h3>';
+    griglia.appendChild(el);
+    new TelaAscii(el.querySelector(".tela"), imgs[i], { corpo: 6, fondo: false });
+    el.addEventListener("click", function () { apri(o); });
+    // lente: segue il cursore e mostra la foto ingrandita 2 volte.
+    // Solo transform (niente ricalcoli di layout) e un aggiornamento per fotogramma.
+    var tela = el.querySelector(".tela"), lente = el.querySelector(".lente"), zoom = lente.querySelector(".zoom"), Z = 2;
+    var box = null, L = 220, px = 0, py = 0, sx = 0, sy = 0, giro = 0;
+    function passo() {
+      sx += (px - sx) * (fermo ? 1 : .35); sy += (py - sy) * (fermo ? 1 : .35);
+      lente.style.transform = "translate3d(" + sx + "px," + sy + "px,0)";
+      zoom.style.transform = "translate3d(" + (L / 2 - sx * Z) + "px," + (L / 2 - sy * Z) + "px,0)";
+      giro = (Math.abs(px - sx) + Math.abs(py - sy) > .3) ? requestAnimationFrame(passo) : 0;
+    }
+    tela.addEventListener("pointerenter", function (e) {
+      box = tela.getBoundingClientRect(); L = lente.offsetWidth;
+      zoom.style.width = (box.width * Z) + "px"; zoom.style.height = (box.height * Z) + "px";
+      sx = px = e.clientX - box.left; sy = py = e.clientY - box.top;
+      document.body.classList.add("in-lente"); passo();
+    });
+    tela.addEventListener("pointerleave", function () { document.body.classList.remove("in-lente"); });
+    tela.addEventListener("pointermove", function (e) {
+      if (!box) return; px = e.clientX - box.left; py = e.clientY - box.top;
+      if (!giro) giro = requestAnimationFrame(passo);
+    });
+    addEventListener("scroll", function () { box = null; }, { passive: true });
+    tela.addEventListener("pointermove", function (e) { if (!box) { box = tela.getBoundingClientRect(); } }, { passive: true });
+  });
+
+  if (!fermo) {
+    gsap.from("#home h1", { yPercent: 40, opacity: 0, duration: 1.4, ease: "power4.out", delay: 2.4 });
+    gsap.to("#home .titolo", { yPercent: -40, opacity: 0, ease: "none", scrollTrigger: { trigger: "#home", start: "top top", end: "bottom top", scrub: true } });
+    gsap.utils.toArray(".numeri b").forEach(function (el) { gsap.from(el, { y: 40, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } }); });
+    gsap.utils.toArray(".opera").forEach(function (el) {
+      gsap.from(el.querySelector(".tela"), { clipPath: "inset(100% 0 0 0)", duration: 1.4, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } });
+      
+      gsap.to(el, { yPercent: -6, ease: "none", scrollTrigger: { trigger: el, scrub: true } });
+    });
+    // testi che si compongono lettera per lettera mentre scorri (come nella pagina About del portfolio)
+    document.querySelectorAll("#opere .intro, #progetto h2, .testo-progetto, .opera h3, .numeri span").forEach(function (t) {
+      var piano = t.textContent.replace(/\s+/g, " ").trim();
+      var parti = t.innerHTML.split(/(<br\s*\/?>)/i);
+      t.innerHTML = '<span class="sr-only">' + piano.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</span><span aria-hidden="true">' + parti.map(function (p) {
+        if (/<br/i.test(p)) return p;
+        var tmp = document.createElement("div"); tmp.innerHTML = p; var testo = tmp.textContent;
+        return testo.split(/\s+/).filter(Boolean).map(function (w) {
+          return '<span class="parola">' + w.split("").map(function (l) { return '<span class="lettera">' + l + '</span>'; }).join("") + '</span> ';
+        }).join("");
+      }).join("") + '</span>';
+      gsap.fromTo(t.querySelectorAll(".lettera"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 1, stagger: .02, ease: "power2.out",
+        scrollTrigger: { trigger: t, start: "top 85%", once: true } });
+    });
+  }
+});
+
+// campo di caratteri su tutto il sito. La griglia è agganciata alla pagina: scorre insieme ai contenuti,
+// quindi la foto in ASCII della home e i caratteri di fondo restano allineati, cella su cella.
+// Il cursore lo "accende": dove passa i caratteri si schiariscono, con bordi sfumati, e la scia si spegne piano.
+(function () {
+  var c = document.getElementById("campo"), x = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+  var cw, ch, cols, rowsDoc, rowsVis, L, G, calore, attivi = new Set(), ultimo = 0, scrollPrima = -1;
+  var mx = -1e4, my = -1e4, px = -1e4, py = -1e4, dentro = false, cx0 = 0, cy0 = 0, R = 10;
+  function prepara() {
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+    var p = 7.5 * dpr; x.font = "600 " + p + "px " + FONT; x.textAlign = "center"; x.textBaseline = "middle";
+    cw = Math.round(x.measureText("0").width * 1.6); ch = Math.round(p * 1.6);
+    cols = Math.ceil(c.width / cw); rowsVis = Math.ceil(c.height / ch) + 1;
+    rowsDoc = Math.ceil(document.documentElement.scrollHeight * dpr / ch) + rowsVis; var n = cols * rowsDoc;
+    L = []; G = new Uint8Array(n); calore = new Float32Array(n); attivi.clear();
+    for (var i = 0; i < n; i++) { L.push(carattere()); G[i] = 22 + (Math.random() * 12 | 0); }
+    scrollPrima = -1;
+  }
+  function riga0() { return Math.floor(scrollY * dpr / ch); }
+  function disegna(i, sy) {          // i = indice nel documento, sy = scroll in pixel del canvas
+    var r = (i / cols) | 0, Y = r * ch - sy; if (Y < -ch || Y > c.height) return;
+    var X = (i % cols) * cw, g = Math.min(235, G[i] + calore[i] * 210) | 0;
+    x.fillStyle = "#000"; x.fillRect(X, Y, cw, ch);
+    x.fillStyle = "rgb(" + g + "," + g + "," + g + ")"; x.fillText(L[i], X + cw / 2, Y + ch / 2);
+  }
+  function tutto(sy) {
+    x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height);
+    var r0 = riga0(), r1 = Math.min(rowsDoc - 1, r0 + rowsVis);
+    for (var r = r0; r <= r1; r++) for (var q = 0; q < cols; q++) disegna(r * cols + q, sy);
+  }
+  function scalda(cx, cy) {   // cx, cy in celle del documento
+    var q0 = Math.max(0, Math.floor(cx - R)), q1 = Math.min(cols - 1, Math.ceil(cx + R)), r0 = Math.max(0, Math.floor(cy - R / 1.6)), r1 = Math.min(rowsDoc - 1, Math.ceil(cy + R / 1.6));
+    for (var r = r0; r <= r1; r++) for (var q = q0; q <= q1; q++) {
+      var dx = q - cx, dy = (r - cy) * 1.6, d = Math.sqrt(dx * dx + dy * dy) / R; if (d >= 1) continue;
+      var i = r * cols + q, v = Math.pow(1 - d, 1.8) * .55;
+      if (v > calore[i]) { calore[i] = Math.min(1, calore[i] * .5 + v); attivi.add(i); }
+    }
+  }
+  addEventListener("pointermove", function (e) { cx0 = e.clientX; cy0 = e.clientY; dentro = true; });
+  document.addEventListener("pointerleave", function () { dentro = false; px = -1e4; });
+  function giro(t) {
+    var sy = Math.round(scrollY * dpr), cambiato = sy !== scrollPrima;
+    if (dentro && !document.body.classList.contains("in-lente")) {
+      mx = cx0 * dpr / cw; my = (cy0 * dpr + sy) / ch;
+      if (px < -1e3) { px = mx; py = my; }
+      var d = Math.hypot(mx - px, (my - py) * 1.6), passi = Math.ceil(d / .7);
+      for (var k = 1; k <= passi; k++) scalda(px + (mx - px) * k / passi, py + (my - py) * k / passi);
+      if (!passi) scalda(mx, my);
+      px = mx; py = my;
+    }
+    attivi.forEach(function (i) {
+      calore[i] *= fermo ? 0 : .978;
+      if (calore[i] > .25 && Math.random() < .08) L[i] = carattere();
+      if (calore[i] < .01) { calore[i] = 0; attivi.delete(i); }
+      if (!cambiato) disegna(i, sy);
+    });
+    if (!fermo && t - ultimo > 120) { ultimo = t; var r0 = riga0();
+      for (var k2 = 0; k2 < 6; k2++) { var j = (r0 + ((Math.random() * rowsVis) | 0)) * cols + ((Math.random() * cols) | 0); if (j < L.length) { L[j] = carattere(); if (!cambiato) disegna(j, sy); } } }
+    if (cambiato) {
+      // scroll: sposto i pixel già disegnati e ridisegno solo le righe appena entrate (molto più leggero)
+      var dy = sy - scrollPrima;
+      if (scrollPrima < 0 || Math.abs(dy) >= c.height) tutto(sy);
+      else {
+        x.drawImage(c, 0, -dy);
+        var y0 = dy > 0 ? c.height - dy : 0, y1 = dy > 0 ? c.height : -dy;
+        x.fillStyle = "#000"; x.fillRect(0, y0, c.width, y1 - y0);
+        var ra = Math.max(0, Math.floor((y0 + sy) / ch)), rb = Math.min(rowsDoc - 1, Math.floor((y1 + sy) / ch));
+        for (var r = ra; r <= rb; r++) for (var q = 0; q < cols; q++) disegna(r * cols + q, sy);
+        attivi.forEach(function (i) { disegna(i, sy); });
+      }
+      scrollPrima = sy;
+    }
+    requestAnimationFrame(giro);
+  }
+  prepara(); requestAnimationFrame(giro);
+  var att; addEventListener("resize", function () { clearTimeout(att); att = setTimeout(prepara, 150); });
+  addEventListener("load", function () { setTimeout(prepara, 300); });
+})();
+
+// cursore che segue il mouse con un po' di ritardo
+var cur = document.querySelector(".cursore");
+if (matchMedia("(hover:hover)").matches) {
+  var cx = gsap.quickTo(cur, "x", { duration: fermo ? 0 : .35, ease: "power3" }), cy = gsap.quickTo(cur, "y", { duration: fermo ? 0 : .35, ease: "power3" });
+  addEventListener("pointermove", function (e) { cx(e.clientX); cy(e.clientY); cur.style.opacity = 1; });
+  document.addEventListener("pointerleave", function () { cur.style.opacity = 0; });
+  document.addEventListener("pointerover", function (e) { cur.classList.toggle("grande", !!e.target.closest(".opera, a, button")); cur.classList.toggle("enorme", !!e.target.closest("#home h1")); });
+}
+
+// loader 0–100, come nel portfolio
+(function () {
+  var l = document.getElementById("loader"), n = document.getElementById("loader-counter"), dur = fermo ? 0 : 1600 + Math.random() * 800, t0 = performance.now();
+  (function tick(now) {
+    var p = dur ? Math.min((now - t0) / dur, 1) : 1; n.textContent = Math.floor((1 - Math.pow(1 - p, 2)) * 100);
+    if (p < 1) requestAnimationFrame(tick); else { l.classList.add("is-done"); l.addEventListener("transitionend", function () { l.remove(); }, { once: true }); }
+  })(t0);
+})();
+
+// lettere che cambiano al passaggio del cursore sui link (lo stesso effetto del portfolio)
+(function () {
+  var CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  document.querySelectorAll("header nav a, #pannello button").forEach(function (link) {
+    var originale = link.textContent.trim(); link.setAttribute("aria-label", originale);
+    function costruisci() { link.innerHTML = ""; return originale.split("").map(function (c) { var s = document.createElement("span"); s.className = "scramble-char"; s.setAttribute("aria-hidden", "true"); s.textContent = c; link.appendChild(s); return s; }); }
+    costruisci(); var tw = [];
+    link.addEventListener("mouseenter", function () {
+      if (fermo) return; tw.forEach(function (t) { t.kill(); });
+      tw = costruisci().map(function (s, i) {
+        if (originale[i] === " ") return null;
+        return gsap.to(s, { duration: .03, repeat: 6 + Math.floor(Math.random() * 4), delay: i * .025,
+          onRepeat: function () { s.textContent = CHARS[(Math.random() * CHARS.length) | 0]; }, onComplete: function () { s.textContent = originale[i]; } });
+      }).filter(Boolean);
+    });
+  });
+})();
+
+// pannello sopra la pagina
+var pan = document.getElementById("pannello");
+function apri(o) {
+  pan.querySelector("img").src = o.src; pan.querySelector("img").alt = o.titolo;
+  pan.querySelector("h2").textContent = o.titolo;
+  pan.querySelector(".dati").innerHTML = o.luogo + "<br>" + o.data;
+  pan.querySelector(".descr").textContent = o.descrizione;
+  document.body.classList.add("bloccato"); if (window.lenis) lenis.stop();
+  gsap.set(pan, { visibility: "visible" });
+  gsap.to(pan, { clipPath: "inset(0% 0 0 0)", duration: fermo ? 0 : 1, ease: "power4.inOut" });
+  gsap.from(pan.querySelectorAll(".testo > *"), { y: 30, opacity: 0, duration: .8, stagger: .08, delay: fermo ? 0 : .5, ease: "power3.out" });
+}
+function chiudi() {
+  gsap.to(pan, { clipPath: "inset(0 0 100% 0)", duration: fermo ? 0 : .9, ease: "power4.inOut", onComplete: function () {
+    gsap.set(pan, { visibility: "hidden", clipPath: "inset(100% 0 0 0)" }); document.body.classList.remove("bloccato"); if (window.lenis) lenis.start(); } });
+}
+pan.querySelector("button").addEventListener("click", chiudi);
+addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
+</script>
+</body>
+</html>
