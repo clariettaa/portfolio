@@ -157,6 +157,16 @@
   @media (max-width:800px) {
     .griglia { grid-template-columns:1fr; } .opera:nth-child(even) { margin-top:0; }
   }
+  /* telefono, home: la croce un po' più in alto; sotto, staccato da dove l'immagine sfuma nel nero, il logo.
+     Payoff (a sinistra) e «Un progetto di Clara Corti» (a destra) sulla stessa riga, in fondo alla prima
+     schermata, con sotto lo stesso margine che c'è a vista tra la croce e il logo (~40px).
+     61.4% = dove finisce la croce (inizio dell'area 9% + 52.4% di parte visibile), poi 92px fino al logo.
+     In fondo al foglio di stile, così vince sulle regole generali della home. */
+  @media (max-width:800px) {
+    #home .titolo { left:20px; right:20px; top:calc(61.4% + 92px); bottom:auto; }
+    #home .riga-alta { left:20px; right:20px; top:auto; bottom:40px; font-size:13px; gap:16px; align-items:flex-end; }
+    #home .payoff, #home .autrice { max-width:none; }
+  }
 </style>
 </head>
 <body>
@@ -507,7 +517,7 @@ caricaImmagine(OPERE[0].src).then(function (primaFoto) {
     // Telefono: scala di prima. Computer: un po' ingrandita. Su entrambi più grigi e la croce che si stacca dal cielo
     inquadra: function () { return innerWidth <= 800 ? { x: .323, y: .5, scala: 1, dettaglio: true, gamma: 1.6 } : { x: .323, y: .42, scala: 1.3, dettaglio: true, gamma: 1.6 }; },
     area: function (c, r) {
-    if (innerWidth <= 800) return { x: 0, y: Math.round(r * .12), w: c, h: Math.round(r * .62) };   // telefono: la foto occupa la larghezza
+    if (innerWidth <= 800) return { x: 0, y: Math.round(r * .09), w: c, h: Math.round(r * .62) };   // telefono: la foto occupa la larghezza (stessa scala), un po' più in alto
     return { x: 0, y: 0, w: c, h: Math.round(r * .98) }; } });   // computer: la foto occupa tutta la larghezza
 
   // opere
