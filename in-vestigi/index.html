@@ -176,7 +176,7 @@
   <h2 data-en="The<br>project">Il<br>progetto</h2>
   <p class="testo-progetto" data-en="[Short project text — to be written.]">[Testo breve del progetto — da scrivere.]</p>
   <ul class="numeri">
-    <li><b>03</b><span data-en="works">opere</span></li>
+    <li><b id="quante-opere">03</b><span data-en="works">opere</span></li>
     <li><b>01</b><span data-en="place, the Linzone">luogo, il Linzone</span></li>
     <li><b>2026</b><span data-en="year">anno</span></li>
   </ul>
@@ -228,6 +228,96 @@ var OPERE = [
       "descrizione": "[Descrizione dell'opera — da scrivere]",
       "descrizione_en": "[Description of the work — to be written]",
       "src": "img/riflesso.jpg"
+    },
+    {
+      "titolo": "Foglie",
+      "titolo_en": "Leaves",
+      "luogo": "Linzone",
+      "data": "[data]",
+      "data_en": "[date]",
+      "descrizione": "[Descrizione dell'opera — da scrivere]",
+      "descrizione_en": "[Description of the work — to be written]",
+      "src": "img/foglie.jpg"
+    },
+    {
+      "titolo": "Radici",
+      "titolo_en": "Roots",
+      "luogo": "Linzone",
+      "data": "[data]",
+      "data_en": "[date]",
+      "descrizione": "[Descrizione dell'opera — da scrivere]",
+      "descrizione_en": "[Description of the work — to be written]",
+      "src": "img/radici.jpg"
+    },
+    {
+      "titolo": "Impronta",
+      "titolo_en": "Footprint",
+      "luogo": "Linzone",
+      "data": "[data]",
+      "data_en": "[date]",
+      "descrizione": "[Descrizione dell'opera — da scrivere]",
+      "descrizione_en": "[Description of the work — to be written]",
+      "src": "img/impronta.jpg"
+    },
+    {
+      "titolo": "Pozza",
+      "titolo_en": "Puddle",
+      "luogo": "Linzone",
+      "data": "[data]",
+      "data_en": "[date]",
+      "descrizione": "[Descrizione dell'opera — da scrivere]",
+      "descrizione_en": "[Description of the work — to be written]",
+      "src": "img/pozza.jpg"
+    },
+    {
+      "titolo": "Crinale",
+      "titolo_en": "Ridge",
+      "luogo": "Linzone",
+      "data": "[data]",
+      "data_en": "[date]",
+      "descrizione": "[Descrizione dell'opera — da scrivere]",
+      "descrizione_en": "[Description of the work — to be written]",
+      "src": "img/crinale.jpg"
+    },
+    {
+      "titolo": "Salita",
+      "titolo_en": "Ascent",
+      "luogo": "Linzone",
+      "data": "[data]",
+      "data_en": "[date]",
+      "descrizione": "[Descrizione dell'opera — da scrivere]",
+      "descrizione_en": "[Description of the work — to be written]",
+      "src": "img/salita.jpg"
+    },
+    {
+      "titolo": "Pendio",
+      "titolo_en": "Slope",
+      "luogo": "Linzone",
+      "data": "[data]",
+      "data_en": "[date]",
+      "descrizione": "[Descrizione dell'opera — da scrivere]",
+      "descrizione_en": "[Description of the work — to be written]",
+      "src": "img/pendio.jpg"
+    },
+    {
+      "titolo": "Muro",
+      "titolo_en": "Wall",
+      "luogo": "Linzone",
+      "data": "[data]",
+      "data_en": "[date]",
+      "descrizione": "[Descrizione dell'opera — da scrivere]",
+      "descrizione_en": "[Description of the work — to be written]",
+      "src": "img/muro.jpg"
+    },
+    {
+      "titolo": "Valle",
+      "titolo_en": "Valley",
+      "luogo": "Linzone",
+      "data": "[data]",
+      "data_en": "[date]",
+      "descrizione": "[Descrizione dell'opera — da scrivere]",
+      "descrizione_en": "[Description of the work — to be written]",
+      "src": "img/valle.jpg"
     }
   ];
 var EN = window.LINGUA === "en";
@@ -333,9 +423,20 @@ if (!fermo) {
   });
 }
 
-Promise.all(OPERE.map(function (o) { return caricaImmagine(o.src); })).then(function (imgs) {
+document.getElementById("quante-opere").textContent = String(OPERE.length).padStart(2, "0");
+
+// le foto delle opere si caricano solo quando stanno per entrare nello schermo,
+// così all'apertura il sito scarica soltanto la prima (quella della home)
+var inArrivo = new IntersectionObserver(function (voci) {
+  voci.forEach(function (v) {
+    if (!v.isIntersecting) return;
+    inArrivo.unobserve(v.target); v.target._carica();
+  });
+}, { rootMargin: "150% 0px" });
+
+caricaImmagine(OPERE[0].src).then(function (primaFoto) {
   // home: immagine fissa
-  new TelaAscii(document.getElementById("campoHome"), imgs[0], { corpo: 7.5, fondo: false, area: function (c, r) {
+  new TelaAscii(document.getElementById("campoHome"), primaFoto, { corpo: 7.5, fondo: false, area: function (c, r) {
     if (innerWidth <= 800) return { x: 0, y: Math.round(r * .12), w: c, h: Math.round(r * .62) };   // telefono: la foto occupa la larghezza
     var w = Math.round(c * .66), h = Math.round(r * .98); return { x: Math.round(c * .26), y: Math.round(r * .0), w: w, h: h }; } });
 
@@ -345,9 +446,16 @@ Promise.all(OPERE.map(function (o) { return caricaImmagine(o.src); })).then(func
     var el = document.createElement("article"); el.className = "opera";
     var num = String(i + 1).padStart(2, "0");
     var scheda = '<div class="scheda"><div class="dentro"><div><span>' + ETICHETTE.opera + '</span><span>' + num + '</span></div><div><span>' + ETICHETTE.luogo + '</span><span>' + o.luogo + '</span></div><div><span>' + ETICHETTE.data + '</span><span>' + o.data + '</span></div></div></div>';
-    el.innerHTML = '<div class="tela"><img src="' + o.src + '" alt="' + o.titolo + '">' + scheda + '<div class="lente" aria-hidden="true"><img class="zoom" src="' + o.src + '" alt=""><div class="barra"><span>' + num + '</span><span>[2X]</span></div><div class="sotto">' + ETICHETTE.osserva + '</div></div></div><h3>' + o.titolo + '</h3>';
+    el.innerHTML = '<div class="tela"><img alt="' + o.titolo + '">' + scheda + '<div class="lente" aria-hidden="true"><img class="zoom" alt=""><div class="barra"><span>' + num + '</span><span>[2X]</span></div><div class="sotto">' + ETICHETTE.osserva + '</div></div></div><h3>' + o.titolo + '</h3>';
     griglia.appendChild(el);
-    new TelaAscii(el.querySelector(".tela"), imgs[i], { corpo: 6, fondo: false });
+    var telaOpera = el.querySelector(".tela");
+    telaOpera._carica = function () {
+      caricaImmagine(o.src).then(function (img) {
+        telaOpera.querySelectorAll("img").forEach(function (im) { im.src = o.src; });
+        new TelaAscii(telaOpera, img, { corpo: 6, fondo: false });
+      });
+    };
+    inArrivo.observe(telaOpera);
     el.addEventListener("click", function () { apri(o); });
     // lente: segue il cursore e mostra la foto ingrandita 2 volte.
     // Solo transform (niente ricalcoli di layout) e un aggiornamento per fotogramma.
