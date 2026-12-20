@@ -121,13 +121,7 @@
   .cursore.enorme { width:120px; height:120px; margin:-60px 0 0 -60px; }
   @media (hover:none) { .cursore { display:none; } }
   .opera h3 { margin-top:16px; font-size:clamp(13px,1.15vw,17px); line-height:1; text-transform:uppercase; }
-  .opera .scheda { position:absolute; right:16px; bottom:16px; width:min(60%,340px); z-index:3; padding:0;
-                   border:1px dashed rgba(255,255,255,.85); opacity:0; transform:translateY(8px);
-                   transition:opacity .35s ease, transform .35s ease; pointer-events:none; font-size:11px; text-transform:uppercase; }
-  .opera .scheda .dentro { display:block; background:rgba(0,0,0,.85); padding:8px 10px; }
-  .opera:hover .scheda, .opera.a-fuoco .scheda { opacity:1; transform:none; }
-  .opera .scheda .dentro div { display:flex; justify-content:space-between; gap:16px; line-height:1.8; }
-  .opera .scheda span:first-child { color:#757575; } .opera .scheda span:last-child { color:#fff; text-align:right; }
+  /* niente riquadro informativo sulle miniature: numero, luogo, data e descrizione si leggono solo aprendo l'opera */
 
   /* testo */
   #progetto { padding:20vh 32px; }
@@ -525,8 +519,7 @@ caricaImmagine(OPERE[0].src).then(function (primaFoto) {
   OPERE.forEach(function (o, i) {
     var el = document.createElement("article"); el.className = "opera";
     var num = String(i + 1).padStart(2, "0");
-    var scheda = '<div class="scheda"><div class="dentro"><div><span>' + ETICHETTE.opera + '</span><span>' + num + '</span></div><div><span>' + ETICHETTE.luogo + '</span><span>' + o.luogo + '</span></div><div><span>' + ETICHETTE.data + '</span><span>' + o.data + '</span></div></div></div>';
-    el.innerHTML = '<div class="tela"><img alt="' + o.titolo + '">' + scheda + '<div class="lente" aria-hidden="true"><img class="zoom" alt=""><div class="barra"><span>' + num + '</span><span>[2X]</span></div><div class="sotto">' + ETICHETTE.osserva + '</div></div></div><h3>' + o.titolo + '</h3>';
+    el.innerHTML = '<div class="tela"><img alt="' + o.titolo + '"><div class="lente" aria-hidden="true"><img class="zoom" alt=""><div class="barra"><span>' + num + '</span><span>[2X]</span></div><div class="sotto">' + ETICHETTE.osserva + '</div></div></div><h3>' + o.titolo + '</h3>';
     griglia.appendChild(el);
     var telaOpera = el.querySelector(".tela");
     telaOpera._carica = function () {
