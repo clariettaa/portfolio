@@ -162,7 +162,10 @@
 
   /* ===== il tuo vestigio: la traccia della visita, in fondo alla pagina, e la card da portare via ===== */
   #vestigio { padding:20vh 32px; }
-  #vestigio .corpo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:end; }
+  #vestigio .corpo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:stretch; }
+  /* il titolo parte all'altezza del riquadro a destra, appena sotto la sua linea; testo e pulsante restano in basso */
+  #vestigio .lato { display:flex; flex-direction:column; justify-content:space-between; gap:6vh; }
+  #vestigio h2 { margin:0; padding-top:14px; }
   #vestigio .testo-vestigio { font-size:clamp(18px,2.2vw,28px); line-height:1.45; max-width:620px; }
   #vestigio .anteprima { display:block; width:100%; aspect-ratio:476/448; border:1px dashed rgba(255,255,255,.35); background:#000; }
   #vestigio .prendi { margin-top:6vh; background:none; border:1px solid rgba(255,255,255,.85); color:#fff; padding:14px 22px; font:inherit;
@@ -179,6 +182,7 @@
   @media (max-width:800px) {
     #vestigio { padding:16vh 20px; }
     #vestigio .corpo { grid-template-columns:1fr; }
+    #vestigio h2 { padding-top:0; }
     #carta { gap:12px; }
   }
 </style>
@@ -230,11 +234,13 @@
 </section>
 
 <section id="vestigio">
-  <h2 data-en="Your<br>vestige">Il tuo<br>vestigio</h2>
   <div class="corpo">
-    <div>
+    <div class="lato">
+      <h2 data-en="Your<br>vestige">Il tuo<br>vestigio</h2>
+      <div>
       <p class="testo-vestigio" data-en="While you were looking, the page kept track of your passage and of the points where the visit stopped. Nothing is saved: the trace exists only on this page and in the link on the card.">Mentre guardavi, la pagina ha tenuto traccia del tuo passaggio e dei punti in cui la visita si è fermata. Non viene salvato nulla: la traccia esiste solo in questa pagina e nel link della card.</p>
       <button type="button" class="prendi" data-en="Take your vestige →">Prendi il tuo vestigio →</button>
+      </div>
     </div>
     <canvas class="anteprima" aria-hidden="true"></canvas>
   </div>
