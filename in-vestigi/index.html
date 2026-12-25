@@ -22,7 +22,7 @@
   * { box-sizing:border-box; margin:0; padding:0; }
   html { background:var(--bg); }   /* il fondo sta su <html>: il body resta trasparente, così il campo di caratteri (z-index -1) si vede */
   html.lenis { height:auto; } .lenis.lenis-smooth { scroll-behavior:auto; }
-  body { background:transparent; color:var(--fg); font-family:var(--testo); font-weight:400; font-style:normal; letter-spacing:-0.02em; overflow-x:hidden; }
+  body { background:transparent; color:var(--fg); font-family:var(--testo); font-weight:400; font-style:normal; letter-spacing:-0.02em; line-height:1.08; overflow-x:hidden; }   /* interlinea stretta: corpo 20 → 21-22 */
   body * { font-family:var(--testo) !important; font-weight:400 !important; letter-spacing:-0.02em !important; }
   body.bloccato { overflow:hidden; }
   a { color:inherit; }
@@ -76,7 +76,7 @@
   #home .titolo { left:32px; right:32px; bottom:32px; top:auto; transform:none; }
   #home h1 { width:100%; color:#fff; }
   /* riga in alto: payoff a sinistra, "Un progetto di" a destra, sulla stessa riga */
-  #home .riga-alta { position:absolute; left:32px; right:32px; top:15%; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:24px; pointer-events:none; font-size:15px; line-height:1.4; }
+  #home .riga-alta { position:absolute; left:32px; right:32px; top:15%; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:24px; pointer-events:none; font-size:15px; line-height:1.08; }
   #home .riga-alta p { margin:0; max-width:340px; }
   #home .payoff { color:#bdbdbd; }
   #home .autrice { color:#757575; text-align:right; }
@@ -128,7 +128,7 @@
   .numeri li { display:flex; align-items:baseline; gap:18px; margin-bottom:5vh; }
   .numeri b { font-size:clamp(32px,5vw,85px); line-height:.9; color:#fff; }
   .numeri span { font-size:clamp(12px,1vw,15px); color:#bdbdbd; }
-  #progetto p { font-size:clamp(18px,2.2vw,28px); line-height:1.45; }
+  #progetto p { font-size:clamp(18px,2.2vw,28px); line-height:1.08; }
   #progetto .riga { display:block; overflow:hidden; }
   footer { padding:40px 32px; font-size:11px; color:var(--dim); letter-spacing:.1em; text-transform:uppercase; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }   /* il logo sta sulla riga dell'ultima linea (privacy) */
   footer a { color:inherit; } footer a:hover { color:#fff; }
@@ -139,9 +139,9 @@
   #visore .velo { position:absolute; inset:0; background:rgba(0,0,0,.86); opacity:0; }
   #visore .grande { position:fixed; left:0; top:0; display:block; max-width:none; transform-origin:0 0; will-change:transform; }
   #visore .didascalia { position:absolute; right:32px; bottom:26px; max-width:340px; text-align:right; font-size:11px; letter-spacing:.06em;
-                        text-transform:uppercase; color:#757575; line-height:1.7; opacity:0; pointer-events:none; }
+                        text-transform:uppercase; color:#757575; line-height:1.1; opacity:0; pointer-events:none; }
   #visore .didascalia .t { color:#fff; } #visore .didascalia .n { margin-right:10px; }
-  #visore .descr { margin-top:8px; text-transform:none; letter-spacing:0; font-size:12px; line-height:1.55; color:#bdbdbd; }
+  #visore .descr { margin-top:8px; text-transform:none; letter-spacing:0; font-size:12px; line-height:1.1; color:#bdbdbd; }
   #visore .chiudi { position:absolute; top:16px; right:22px; padding:8px 10px; background:none; border:0; font:inherit; font-size:16px; line-height:1;
                     color:#fff; cursor:pointer; opacity:0; }   /* solo la ✕: si chiude anche cliccando ovunque */
   @media (max-width:800px) { #visore .didascalia { right:20px; bottom:20px; max-width:none; left:20px; } #visore .chiudi { top:8px; right:10px; } }
@@ -166,7 +166,7 @@
   /* il titolo parte all'altezza del riquadro a destra, appena sotto la sua linea; testo e pulsante restano in basso */
   #vestigio .lato { display:flex; flex-direction:column; justify-content:space-between; gap:6vh; }
   #vestigio h2 { margin:0; padding-top:14px; }
-  #vestigio .testo-vestigio { font-size:clamp(18px,2.2vw,28px); line-height:1.45; max-width:620px; }
+  #vestigio .testo-vestigio { font-size:clamp(18px,2.2vw,28px); line-height:1.08; max-width:620px; }
   #vestigio .anteprima { display:block; width:100%; aspect-ratio:476/448; border:1px dashed rgba(255,255,255,.35); background:#000; }
   #vestigio .prendi { margin-top:6vh; background:none; border:1px solid rgba(255,255,255,.85); color:#fff; padding:14px 22px; font:inherit;
                       font-size:12px; text-transform:uppercase; cursor:pointer; transition:background .25s, color .25s; }
@@ -885,5 +885,6 @@ addEventListener("resize", function () {
 </script>
 <script src="js/qrcode.min.js"></script>
 <script src="js/vestigio.js"></script>
+<script src="natale/neve.js"></script>   <!-- versione natalizia: si spegne da sola dal 2 gennaio 2027; poi si possono togliere questa riga e la cartella natale/ -->
 </body>
 </html>

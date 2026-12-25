@@ -292,7 +292,7 @@ var VESTIGIO = (function () {
     ctx.fillStyle = "#fff"; ctx.fillText(num, W - 32, 63);
     ctx.textAlign = "left"; spaziatura(ctx, "-.3px");
     ctx.font = "400 22px " + TESTO; ctx.fillStyle = "#fff";
-    ctx.fillText(T.frase[0], 32, 614); ctx.fillText(T.frase[1], 32, 642);
+    ctx.fillText(T.frase[0], 32, 618); ctx.fillText(T.frase[1], 32, 642);   // interlinea 24 su corpo 22
     ctx.font = "400 10px " + TESTO; spaziatura(ctx, ".3px"); ctx.fillStyle = "#757575"; ctx.fillText(datiRiga(D).toUpperCase(), 32, 688);
     // il QR: moduli bianchi sul nero, come la card
     var qa = Math.max(0, Math.min(1, (p - .7) / .3)); ctx.globalAlpha = t * qa;
